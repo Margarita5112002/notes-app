@@ -1,1 +1,23 @@
 /* You can add global styles to this file, and also import other style files */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
+
+:root {
+    --primary-pink: hsla(346, 84%, 61%, 1);
+    --primary-yellow: hsla(42, 100%, 70%, 1);
+    --primary-green: hsla(164, 95%, 43%, 1);
+    --primary-blue: hsla(232, 100%, 65%, 1);
+    --primary-blue-grayer: hsla(232, 100%, 85%, 1);
+    --primary-white: hsla(278, 100%, 98%, 1);
+    --primary-gray: hsla(0, 0%, 45%, 1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Poppins", sans-serif;
+}
+
+body {
+    background-color: var(--primary-white);
+}

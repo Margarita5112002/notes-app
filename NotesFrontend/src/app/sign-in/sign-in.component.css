@@ -1,0 +1,95 @@
+.container {
+    display: flex;
+    flex-flow: column nowrap;
+    align-items: center;
+    gap: 1rem;
+}
+
+.header {
+    display: flex;
+    flex-flow: column nowrap;
+    align-items: center;
+    padding: 10px;
+}
+
+.header__logo {
+    aspect-ratio: 1;
+    width: 72px;
+    height: 72px;
+}
+
+.header__title {
+    font-size: 2rem;
+}
+
+.header__tagline {
+    font-size: 1.1rem;
+}
+
+.signin-form {
+    display: flex;
+    flex-flow: column nowrap;
+    gap: 1rem;
+    width: 80%;
+    max-width: 450px;
+}
+
+.signin-form__input {
+    padding: 15px 10px 15px 15px;
+    border-radius: 6px;
+    border: 1px solid gray;
+}
+
+.signin-form__input--password {
+    width: 100%;
+}
+
+.signin-form__input-password-div {
+    position: relative;
+}
+
+.signin-form__show-password-btn {
+    position: absolute;
+    top: 10px;
+    right: 6px;
+    background: none;
+    border: none;
+}
+
+.signin-form__eye-svg {
+    
+}
+
+.signin-form__submit-btn {
+    cursor: pointer;
+    font-weight: bold;
+    padding: 15px 10px 15px 15px;
+    border-radius: 8px;
+    background-color: var(--primary-blue);
+    border: 1px solid #333;
+}
+
+.signin-form__submit-btn:disabled {
+    cursor: auto;
+    background-color: var(--primary-blue-grayer);
+    border: none;
+    color: var(--primary-white);
+}
+
+.forgot-password-link {
+    font-size: 0.9rem;
+    text-decoration: none;
+    color: var(--primary-blue);
+    font-weight: bold;
+}
+
+.sign-up-link {
+    font-size: 0.9rem;
+    text-decoration: none;
+    font-weight: bold;
+    color: var(--primary-gray);
+}
+
+.sign-up-link__highlight {
+    color: var(--primary-blue);
+}

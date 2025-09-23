@@ -1,10 +1,59 @@
 <div class="container">
-    <div class="header">
+  <div class="header">
+    <img
+      class="header__logo"
+      ngSrc="logonotes.png"
+      width="50"
+      height="50"
+      priority
+    />
+    <h1 class="header__title">Sign In</h1>
+    <p class="header__tagline">to begin taking notes</p>
+  </div>
+  <form class="signin-form" [formGroup]="signinForm" (ngSubmit)="onSignIn()">
+    <input
+      class="signin-form__input"
+      formControlName="userIdentifier"
+      type="text"
+      name="user-identifier"
+      autocomplete="username"
+      placeholder="Email Address or Username"
+      required
+    />
+    <div class="signin-form__input-password-div">
+      <input
+        class="signin-form__input signin-form__input--password"
+        formControlName="password"
+        [type]="showPassword ? 'text' : 'password'"
+        name="password"
+        autocomplete="current-password"
+        placeholder="Your Password"
+        required
+      />
+      <button class="signin-form__show-password-btn" type="button" (click)="onShowPasswordClick()">
+        @if (showPassword) {
+        <svg
+          class="signin-form__eye-svg"
+          width="24"
+          height="24"
+          si-close-eye-icon
+        ></svg>
 
-        <figure>
-            <img ngSrc="logonotes.jpg" width="50" height="50" priority/>
-        </figure>
+        } @else {
+        <svg
+          class="signin-form__eye-svg"
+          width="24"
+          height="24"
+          si-eye-icon
+        ></svg>
+        }
+      </button>
     </div>
-
-    
+    <input [disabled]="signinForm.invalid" class="signin-form__submit-btn" type="submit" value="Sign In" />
+  </form>
+  <a routerLink="forgot-password" class="forgot-password-link">Forgot Password?</a>
+  <a routerLink="register" class="sign-up-link">
+    Don't have an account?
+    <span class="sign-up-link__highlight"> Sign Up </span>
+  </a>
 </div>
