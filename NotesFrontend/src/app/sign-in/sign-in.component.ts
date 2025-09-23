@@ -1,4 +1,4 @@
-import { NgOptimizedImage } from '@angular/common';
+import { AsyncPipe, NgOptimizedImage } from '@angular/common';
 import { Component, inject } from '@angular/core';
 import { EyeIconComponent } from "../icons/eye-icon.component";
 import { CloseEyeIconComponent } from '../icons/close-eye-icon.component';
@@ -13,7 +13,8 @@ import { AuthService } from '../services/auth.service';
         EyeIconComponent,
         CloseEyeIconComponent,
         ReactiveFormsModule,
-        RouterLink
+        RouterLink,
+        AsyncPipe
     ],
     templateUrl: './sign-in.component.html',
     styleUrl: './sign-in.component.css'
@@ -32,6 +33,7 @@ export class SignInComponent {
         ]]
     })
     signinError: string | null = null
+    loading$ = this.authService.getLoginLoadingObservable()
 
     get userIdentifier() {
         return this.signinForm.controls.userIdentifier

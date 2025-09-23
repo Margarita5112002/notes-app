@@ -11,8 +11,8 @@ export class AuthService implements OnDestroy{
     private http = inject(HttpClient)
     private validusername = "admin123"
     private validpass = "123456"
-    private loading = false
 
+    private loginLoading = new BehaviorSubject<boolean>(false)
     private accessTokenSubject = new BehaviorSubject<string>("");
     private refreshTokenSubject = new BehaviorSubject<string>("");
     private destroy$ = new Subject<void>();
@@ -53,10 +53,15 @@ export class AuthService implements OnDestroy{
         localStorage.removeItem('refreshToken')
     }
 
-    login(request: LoginRequest): Observable<string | LoginResponse> {
-        if (this.loading) of('loading')
+    getLoginLoadingObservable() {
+        return this.loginLoading.asObservable()
+    }
 
-        return timer(1000).pipe(
+    login(request: LoginRequest): Observable<string | LoginResponse> {
+        if (this.loginLoading.value) of('loading')
+
+        this.loginLoading.next(true)
+        return timer(5000).pipe(
             switchMap(() => {
                 if (this.validusername == request.userIdentifier &&
                     this.validpass == request.password) {
@@ -78,7 +83,7 @@ export class AuthService implements OnDestroy{
                 return of('username or password is wrong')
             }),
             finalize(() => {
-                this.loading = false
+                this.loginLoading.next(false)
             }),
             takeUntil(this.destroy$)
         )
