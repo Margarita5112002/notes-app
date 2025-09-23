@@ -1,1 +1,83 @@
-<p>register works!</p>
+
+<div class="container">
+  <div class="header">
+    <img
+      class="header__logo"
+      ngSrc="logonotes.png"
+      width="50"
+      height="50"
+      priority
+    />
+    <h1 class="header__title">Wealcome to Notes App</h1>
+    <p class="header__tagline">Sign up and start taking notes</p>
+  </div>
+  <form class="register-form" [formGroup]="registerForm" (ngSubmit)="onRegister()">
+    <input
+      class="register-form__input"
+      formControlName="username"
+      type="text"
+      name="username"
+      autocomplete="username"
+      placeholder="Username"
+      pattern="[^@]+"
+      maxlength="50"
+      required
+    />
+    <input
+      class="register-form__input"
+      formControlName="email"
+      type="email"
+      name="email"
+      autocomplete="email"
+      placeholder="Email Address"
+      required
+    />
+    <div class="register-form__input-password-div">
+      <input
+        class="register-form__input register-form__input--password"
+        formControlName="password"
+        [type]="showPassword ? 'text' : 'password'"
+        name="password"
+        autocomplete="new-password"
+        placeholder="Password"
+        minlength="6"
+        maxlength="150"
+        required
+      />
+      <button class="register-form__show-password-btn" type="button" (click)="onShowPasswordClick()">
+        @if (showPassword) {
+        <svg
+          class="register-form__eye-svg"
+          width="24"
+          height="24"
+          si-close-eye-icon
+        ></svg>
+
+        } @else {
+        <svg
+          class="register-form__eye-svg"
+          width="24"
+          height="24"
+          si-eye-icon
+        ></svg>
+        }
+      </button>
+    </div>
+    <input
+        class="register-form__input"
+        formControlName="confirmPassword"
+        type="password"
+        name="confirmPassword"
+        autocomplete="off"
+        placeholder="Confirm Your Password"
+        minlength="6"
+        maxlength="150"
+        required
+      />
+    <input [disabled]="registerForm.invalid" class="register-form__submit-btn" type="submit" value="Sign Up" />
+  </form>
+  <a routerLink="/login" class="sign-in-link">
+    Already have an account?
+    <span class="sign-in-link__highlight"> Sign In </span>
+  </a>
+</div>
