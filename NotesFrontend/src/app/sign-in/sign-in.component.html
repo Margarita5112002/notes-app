@@ -10,6 +10,9 @@
     <h1 class="header__title">Sign In</h1>
     <p class="header__tagline">to start taking notes</p>
   </div>
+  @if (signinError) {
+    <div class="signin-error">{{signinError}}</div>
+  }
   <form class="signin-form" [formGroup]="signinForm" (ngSubmit)="onSignIn()">
     <input
       class="signin-form__input"

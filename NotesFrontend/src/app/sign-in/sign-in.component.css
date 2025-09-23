@@ -26,6 +26,12 @@
     font-size: 1.1rem;
 }
 
+.signin-error {
+    color: var(--primary-red);
+    text-align: center;
+    font-size: 0.8em;
+}
+
 .signin-form {
     display: flex;
     flex-flow: column nowrap;
