@@ -1,4 +1,3 @@
-
 <div class="container">
   <div class="header">
     <img
@@ -11,30 +10,58 @@
     <h1 class="header__title">Wealcome to Notes App</h1>
     <p class="header__tagline">Sign up and start taking notes</p>
   </div>
-  <form class="register-form" [formGroup]="registerForm" (ngSubmit)="onRegister()">
-    <input
-      class="register-form__input"
-      formControlName="username"
-      type="text"
-      name="username"
-      autocomplete="username"
-      placeholder="Username"
-      pattern="[^@]+"
-      maxlength="50"
-      required
-    />
-    <input
-      class="register-form__input"
-      formControlName="email"
-      type="email"
-      name="email"
-      autocomplete="email"
-      placeholder="Email Address"
-      required
-    />
-    <div class="register-form__input-password-div">
+  <form
+    class="register-form"
+    [formGroup]="registerForm"
+    (ngSubmit)="onRegister()"
+  >
+    <div class="input-group">
       <input
-        class="register-form__input register-form__input--password"
+        class="register-form__input"
+        formControlName="username"
+        type="text"
+        name="username"
+        autocomplete="username"
+        placeholder="Username"
+        pattern="[^@]+"
+        maxlength="50"
+        required
+      />
+      @if (usernameControl.dirty) { @if(usernameControl.hasError("required")) {
+      <p class="input-group__error">Username is required</p>
+      } @else if (usernameControl.hasError("minlength")) {
+      <p class="input-group__error">
+        Username must be at least 6 characters long
+      </p>
+      } @else if (usernameControl.hasError("maxlength")) {
+      <p class="input-group__error">
+        Username cannot be more than 50 characters long
+      </p>
+      } @else if (usernameControl.hasError("pattern")) {
+      <p class="input-group__error">Username cannot include "&#64;"</p>
+      } }
+    </div>
+
+    <div class="input-group">
+      <input
+        class="register-form__input"
+        formControlName="email"
+        type="email"
+        name="email"
+        autocomplete="email"
+        placeholder="Email Address"
+        required
+      />
+      @if(emailControl.dirty) { @if(emailControl.hasError("required")) {
+      <p class="input-group__error">Email is required</p>
+      } @else if (emailControl.hasError("email")) {
+      <p class="input-group__error">Type a valid email</p>
+      } }
+    </div>
+
+    <div class="input-group register-form__input-password-div">
+      <input
+        class="register-form__input"
         formControlName="password"
         [type]="showPassword ? 'text' : 'password'"
         name="password"
@@ -44,7 +71,22 @@
         maxlength="150"
         required
       />
-      <button class="register-form__show-password-btn" type="button" (click)="onShowPasswordClick()">
+      @if (passwordControl.dirty) { @if(passwordControl.hasError("required")) {
+      <p class="input-group__error">Password is required</p>
+      } @else if (passwordControl.hasError("minlength")) {
+      <p class="input-group__error">
+        Password must be at least 6 characters long
+      </p>
+      } @else if (usernameControl.hasError("maxlength")) {
+      <p class="input-group__error">
+        Password cannot be more than 150 characters long
+      </p>
+      } }
+      <button
+        class="register-form__show-password-btn"
+        type="button"
+        (click)="onShowPasswordClick()"
+      >
         @if (showPassword) {
         <svg
           class="register-form__eye-svg"
@@ -52,7 +94,6 @@
           height="24"
           si-close-eye-icon
         ></svg>
-
         } @else {
         <svg
           class="register-form__eye-svg"
@@ -63,7 +104,8 @@
         }
       </button>
     </div>
-    <input
+    <div class="input-group">
+      <input
         class="register-form__input"
         formControlName="confirmPassword"
         type="password"
@@ -74,7 +116,21 @@
         maxlength="150"
         required
       />
-    <input [disabled]="registerForm.invalid" class="register-form__submit-btn" type="submit" value="Sign Up" />
+      @if(confirmationControl.dirty) {
+      @if(confirmationControl.hasError("required")) {
+      <p class="input-group__error">You need to confirm your password</p>
+      } @else if (confirmationControl.hasError("minlength") ||
+      confirmationControl.hasError("maxlength") ||
+      confirmationControl.hasError("wrongConfirmPassword")) {
+      <p class="input-group__error">Confirmation doesn't match your password</p>
+      } }
+    </div>
+    <input
+      [disabled]="registerForm.invalid"
+      class="register-form__submit-btn"
+      type="submit"
+      value="Sign Up"
+    />
   </form>
   <a routerLink="/login" class="sign-in-link">
     Already have an account?

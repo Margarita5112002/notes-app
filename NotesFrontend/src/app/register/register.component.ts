@@ -23,6 +23,7 @@ export class RegisterComponent {
     registerForm = this.fb.group({
         'username': ['', [
             Validators.required,
+            Validators.minLength(6),
             Validators.maxLength(50),
             Validators.pattern(/[^@]+/) // cannot contain @
         ],],
@@ -42,6 +43,22 @@ export class RegisterComponent {
         ]]
     })
     showPassword = false
+
+    get usernameControl() {
+        return this.registerForm.controls.username
+    }
+
+    get emailControl() {
+        return this.registerForm.controls.email
+    }
+
+    get passwordControl() {
+        return this.registerForm.controls.password
+    }
+
+    get confirmationControl() {
+        return this.registerForm.controls.confirmPassword
+    }
 
     private confirmPasswordValidator = (control: AbstractControl): ValidationErrors | null => {
         const confirm = control.value
