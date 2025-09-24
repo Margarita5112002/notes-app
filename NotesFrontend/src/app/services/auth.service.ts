@@ -1,13 +1,13 @@
 import { HttpClient } from "@angular/common/http";
 import { inject, Injectable, OnDestroy } from "@angular/core";
 import { environment } from "../../environments/environment";
-import { BehaviorSubject, catchError, concatMap, finalize, interval, map, Observable, of, Subject, switchMap, takeUntil, timer } from "rxjs";
+import { BehaviorSubject, catchError, finalize, Observable, of, Subject, switchMap, takeUntil, timer } from "rxjs";
 
 @Injectable({
     providedIn: 'root'
 })
 export class AuthService implements OnDestroy {
-    private readonly API_URL = environment.apiUrl
+    private readonly API_URL = `${environment.apiUrl}/auth`
     private http = inject(HttpClient)
     private validusername = "admin123"
     private validpass = "123456"
@@ -59,11 +59,21 @@ export class AuthService implements OnDestroy {
     getLoginLoadingObservable() {
         return this.loginLoading.asObservable()
     }
+    getRegisterLoadingObservable() {
+        return this.registerLoading.asObservable()
+    }
 
     register(request: RegisterRequest) {
         if (this.registerLoading.value) return of('loading')
         
-        
+        this.registerLoading.next(true)
+        return this.http.post(`${this.API_URL}/register`, request)
+            .pipe(
+                finalize(() => {
+                    this.registerLoading.next(false)
+                }),
+                takeUntil(this.destroy$)
+            )
     }
 
     login(request: LoginRequest): Observable<string | LoginResponse> {
@@ -99,7 +109,6 @@ export class AuthService implements OnDestroy {
     }
 
 }
-
 
 interface RegisterRequest {
     username: string,

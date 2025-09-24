@@ -2,8 +2,9 @@ import { Component, inject } from '@angular/core';
 import { AbstractControl, FormBuilder, ReactiveFormsModule, ValidationErrors, ValidatorFn, Validators } from '@angular/forms';
 import { EyeIconComponent } from '../icons/eye-icon.component';
 import { CloseEyeIconComponent } from '../icons/close-eye-icon.component';
-import { NgOptimizedImage } from '@angular/common';
-import { RouterLink } from '@angular/router';
+import { AsyncPipe, NgOptimizedImage } from '@angular/common';
+import { Router, RouterLink } from '@angular/router';
+import { AuthService } from '../services/auth.service';
 
 @Component({
     selector: 'app-register',
@@ -12,12 +13,15 @@ import { RouterLink } from '@angular/router';
         ReactiveFormsModule,
         RouterLink,
         EyeIconComponent,
-        CloseEyeIconComponent
+        CloseEyeIconComponent,
+        AsyncPipe
     ],
     templateUrl: './register.component.html',
     styleUrl: './register.component.css'
 })
 export class RegisterComponent {
+    private router = inject(Router)
+    private authService = inject(AuthService)
     private fb = inject(FormBuilder)
 
     registerForm = this.fb.group({
@@ -43,6 +47,8 @@ export class RegisterComponent {
         ]]
     })
     showPassword = false
+    loading$ = this.authService.getRegisterLoadingObservable()
+    errorMessage: string | null = null
 
     get usernameControl() {
         return this.registerForm.controls.username
@@ -72,7 +78,25 @@ export class RegisterComponent {
     }
 
     onRegister() {
-
+        if(this.registerForm.valid) {
+            this.authService.register({
+                username: this.usernameControl.value ?? "",
+                email: this.emailControl.value ?? "",
+                password: this.passwordControl.value ?? ""
+            }).subscribe({
+                next: data => {
+                    this.errorMessage = ''
+                    this.router.navigate(['/'])
+                },
+                error: (error) => {
+                    const title = error.error.title
+                    if(typeof(title) == 'string') {
+                        console.log("display", title)
+                        this.errorMessage = title
+                    }
+                }
+            })
+        }
     }
 
     onShowPasswordClick() {

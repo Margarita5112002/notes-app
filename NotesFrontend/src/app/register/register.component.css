@@ -27,6 +27,15 @@
     font-size: 0.8rem;
 }
 
+.register-msg {
+    font-size: 0.8em;
+    text-align: center;
+}
+
+.register-msg--error {
+    color: var(--primary-red);
+}
+
 .register-form {
     display: flex;
     flex-flow: column nowrap;

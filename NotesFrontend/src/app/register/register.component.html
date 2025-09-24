@@ -10,6 +10,11 @@
     <h1 class="header__title">Wealcome to Notes App</h1>
     <p class="header__tagline">Sign up and start taking notes</p>
   </div>
+  @if(loading$ | async; as loading) { @if(loading) {
+  <div class="register-msg">loading ...</div>
+  } } @else if (errorMessage) {
+  <div class="register-msg register-msg--error">{{ errorMessage }}</div>
+  }
   <form
     class="register-form"
     [formGroup]="registerForm"
