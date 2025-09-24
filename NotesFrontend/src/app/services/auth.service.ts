@@ -6,7 +6,7 @@ import { BehaviorSubject, catchError, concatMap, finalize, interval, map, Observ
 @Injectable({
     providedIn: 'root'
 })
-export class AuthService implements OnDestroy{
+export class AuthService implements OnDestroy {
     private readonly API_URL = environment.apiUrl
     private http = inject(HttpClient)
     private validusername = "admin123"
@@ -15,9 +15,12 @@ export class AuthService implements OnDestroy{
     private loginLoading = new BehaviorSubject<boolean>(false)
     private accessTokenSubject = new BehaviorSubject<string>("");
     private refreshTokenSubject = new BehaviorSubject<string>("");
+
+    private registerLoading = new BehaviorSubject<boolean>(false)
+
     private destroy$ = new Subject<void>();
 
-    get currentAccessToken(){
+    get currentAccessToken() {
         return this.accessTokenSubject.value
     }
 
@@ -57,11 +60,17 @@ export class AuthService implements OnDestroy{
         return this.loginLoading.asObservable()
     }
 
+    register(request: RegisterRequest) {
+        if (this.registerLoading.value) return of('loading')
+        
+        
+    }
+
     login(request: LoginRequest): Observable<string | LoginResponse> {
-        if (this.loginLoading.value) of('loading')
+        if (this.loginLoading.value) return of('loading')
 
         this.loginLoading.next(true)
-        return timer(5000).pipe(
+        return timer(1000).pipe(
             switchMap(() => {
                 if (this.validusername == request.userIdentifier &&
                     this.validpass == request.password) {
@@ -89,6 +98,13 @@ export class AuthService implements OnDestroy{
         )
     }
 
+}
+
+
+interface RegisterRequest {
+    username: string,
+    email: string,
+    password: string
 }
 
 interface LoginRequest {
