@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using NotesApi.Models.Requests;
 using NotesApi.Services;
@@ -7,7 +8,8 @@ namespace NotesApi.Controllers;
 [ApiController]
 [Route("api/[controller]")]
 public class AuthController(
-    IUserService userService
+    IUserService userService,
+    IAuthService authService
 ) : ControllerBase
 {
     [HttpPost("register")]
@@ -39,5 +41,39 @@ public class AuthController(
         var user = await userService.CreateUser(request);
 
         return Created();
+    }
+
+    [HttpPost("login")]
+    public IActionResult Login([FromBody] LoginRequest request)
+    {
+        var identifier = request.UserIdentifier ?? "";
+        var user = userService.GetUserByUsername(identifier);
+        user ??= userService.GetUserByEmail(identifier);
+
+        var problem = Problem(
+            title: "Username or email or password is wrong",
+            detail: "Credentials don't match",
+            instance: HttpContext.Request.Path,
+            statusCode: StatusCodes.Status401Unauthorized
+        );
+
+        if (user == null) return problem;
+
+        var password = request.Password ?? "";
+        if (!authService.CanLogin(user, password))
+        {
+            return problem;
+        }
+        var response = authService.Login(user);
+        return Ok(response);
+    }
+
+    [Authorize]
+    [HttpGet("ping")]
+    public IActionResult Ping()
+    {
+        return Ok(new {
+            message = "You're authorize",
+        });
     }
 }
