@@ -1,5 +1,7 @@
 @NotesApi_HostAddress = https://localhost:7060
-@AccessToken = eyJhbGciOiJIUzUxMiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1lIjoibWFnaTEyMzQ1IiwiaHR0cDovL3NjaGVtYXMueG1sc29hcC5vcmcvd3MvMjAwNS8wNS9pZGVudGl0eS9jbGFpbXMvZW1haWxhZGRyZXNzIjoiYUBjLmNvbSIsImh0dHA6Ly9zY2hlbWFzLnhtbHNvYXAub3JnL3dzLzIwMDUvMDUvaWRlbnRpdHkvY2xhaW1zL25hbWVpZGVudGlmaWVyIjoiNGRiZTJmMTQtYjAzMS00OTcwLTRmMWEtMDhkZGZiMmY0OTkzIiwiZXhwIjoxNzU4Njk3NzUzLCJpc3MiOiJOb3RlcyBBUEkiLCJhdWQiOiJVc2VycyJ9.ayQCSMERizm5U9qyZsFQ9nJL0CC7PDkLwEckU1Vgas46TLXfriMOmUFAxp3RfzW-Q78cqjcCD_Ws0kqymdl_2w
+@AccessToken = eyJhbGciOiJIUzUxMiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1lIjoibWFnaTEyMzQ1IiwiaHR0cDovL3NjaGVtYXMueG1sc29hcC5vcmcvd3MvMjAwNS8wNS9pZGVudGl0eS9jbGFpbXMvZW1haWxhZGRyZXNzIjoiYUBjLmNvbSIsImh0dHA6Ly9zY2hlbWFzLnhtbHNvYXAub3JnL3dzLzIwMDUvMDUvaWRlbnRpdHkvY2xhaW1zL25hbWVpZGVudGlmaWVyIjoiNGRiZTJmMTQtYjAzMS00OTcwLTRmMWEtMDhkZGZiMmY0OTkzIiwianRpIjoiMjZhZTM4MzgtMjE1Yy00YmQxLWIwZDEtMDZkMDkxYzExNWJkIiwiZXhwIjoxNzU4NzgxMTQ1LCJpc3MiOiJOb3RlcyBBUEkiLCJhdWQiOiJVc2VycyJ9.YsVxSTYSnwtMg5z59SQjnTRUfbp0SZAI3cI2p1ZR2fUYk6pN_oDzak-hodZc_nUz0uPSDPnkL_rbZGlq0UxFOQ
+
+@RefreshToken = 2bff337d-af85-45f0-8909-6e9747c16a5c-b525660c-029a-4e07-81d6-878c2d4b6cf1
 
 POST {{NotesApi_HostAddress}}/api/auth/register
 Content-Type: application/json
@@ -17,6 +19,15 @@ Content-Type: application/json
 {
     "userIdentifier": "magi12345",
     "password": "123123"
+}
+
+###
+POST {{NotesApi_HostAddress}}/api/auth/refresh
+Content-Type: application/json
+
+{
+    "accessToken": "{{AccessToken}}",
+    "refreshToken": "{{RefreshToken}}"
 }
 
 ###

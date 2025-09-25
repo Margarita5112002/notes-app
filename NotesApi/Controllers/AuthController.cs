@@ -44,7 +44,7 @@ public class AuthController(
     }
 
     [HttpPost("login")]
-    public IActionResult Login([FromBody] LoginRequest request)
+    public async Task<ActionResult> Login([FromBody] LoginRequest request)
     {
         var identifier = request.UserIdentifier ?? "";
         var user = userService.GetUserByUsername(identifier);
@@ -64,8 +64,26 @@ public class AuthController(
         {
             return problem;
         }
-        var response = authService.Login(user);
+        var response = await authService.Login(user);
         return Ok(response);
+    }
+
+    [HttpPost("refresh")]
+    public async Task<ActionResult> RefreshToken([FromBody] RefreshTokenRequest request)
+    {
+        try
+        {
+            var response = await authService.Refresh(request);
+            return Ok(response);
+        }
+        catch (Exception e)
+        {
+            return Problem(
+                title: e.Message,
+                instance: HttpContext.Request.Path,
+                statusCode: StatusCodes.Status400BadRequest
+            );
+        }
     }
 
     [Authorize]

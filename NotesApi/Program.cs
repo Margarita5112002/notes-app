@@ -20,21 +20,25 @@ builder.Services.AddScoped<IUserService, UserService>();
 builder.Services.AddScoped<IAuthService, AuthService>();
 
 var jwtsettings = builder.Configuration.GetSection("JwtSettings").Get<JwtSettings>();
+var tokenValidationParameters = new TokenValidationParameters
+{
+    ValidateAudience = true,
+    ValidAudience = jwtsettings?.Audience,
+    ValidateIssuer = true,
+    ValidIssuer = jwtsettings?.Issuer,
+    ValidateLifetime = true,
+    IssuerSigningKey = new SymmetricSecurityKey(
+                Encoding.UTF8.GetBytes(jwtsettings!.Token)
+            ),
+    ValidateIssuerSigningKey = true,
+    ClockSkew = TimeSpan.Zero
+};
+builder.Services.AddSingleton(tokenValidationParameters);
 builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
     .AddJwtBearer(options =>
     {
-        options.TokenValidationParameters = new TokenValidationParameters
-        {
-            ValidateAudience = true,
-            ValidAudience = jwtsettings?.Audience,
-            ValidateIssuer = true,
-            ValidIssuer = jwtsettings?.Issuer,
-            ValidateLifetime = true,
-            IssuerSigningKey = new SymmetricSecurityKey(
-                Encoding.UTF8.GetBytes(jwtsettings!.Token)
-            ),
-            ValidateIssuerSigningKey = true
-        };
+        options.SaveToken = true;
+        options.TokenValidationParameters = tokenValidationParameters;
     });
 
 builder.Services.AddControllers();
