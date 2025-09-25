@@ -1,7 +1,7 @@
 import { HttpClient } from "@angular/common/http";
 import { inject, Injectable, OnDestroy } from "@angular/core";
 import { environment } from "../../environments/environment";
-import { BehaviorSubject, catchError, finalize, Observable, of, Subject, switchMap, takeUntil, timer } from "rxjs";
+import { BehaviorSubject, catchError, finalize, Observable, of, Subject, switchMap, takeUntil, tap, timer } from "rxjs";
 
 @Injectable({
     providedIn: 'root'
@@ -9,12 +9,11 @@ import { BehaviorSubject, catchError, finalize, Observable, of, Subject, switchM
 export class AuthService implements OnDestroy {
     private readonly API_URL = `${environment.apiUrl}/auth`
     private http = inject(HttpClient)
-    private validusername = "admin123"
-    private validpass = "123456"
 
     private loginLoading = new BehaviorSubject<boolean>(false)
-    private accessTokenSubject = new BehaviorSubject<string>("");
-    private refreshTokenSubject = new BehaviorSubject<string>("");
+    private accessTokenSubject = new BehaviorSubject<string>("")
+    private refreshTokenSubject = new BehaviorSubject<string>("")
+    private username: string | null = null
 
     private registerLoading = new BehaviorSubject<boolean>(false)
 
@@ -32,6 +31,7 @@ export class AuthService implements OnDestroy {
     constructor() {
         const accessToken = localStorage.getItem('accessToken')
         const refreshToken = localStorage.getItem('refreshToken')
+        this.username = localStorage.getItem('username')
 
         this.accessTokenSubject.next(accessToken ?? "")
         this.refreshTokenSubject.next(refreshToken ?? "")
@@ -49,11 +49,13 @@ export class AuthService implements OnDestroy {
         const refreshToken = this.refreshTokenSubject.value
         localStorage.setItem('accessToken', accessToken)
         localStorage.setItem('refreshToken', refreshToken)
+        localStorage.setItem('username', this.username ?? "")
     }
 
-    private deleteTokensFromStore() {
+    private deleteStore() {
         localStorage.removeItem('accessToken')
         localStorage.removeItem('refreshToken')
+        localStorage.removeItem('username')
     }
 
     getLoginLoadingObservable() {
@@ -65,7 +67,7 @@ export class AuthService implements OnDestroy {
 
     register(request: RegisterRequest) {
         if (this.registerLoading.value) return of('loading')
-        
+
         this.registerLoading.next(true)
         return this.http.post(`${this.API_URL}/register`, request)
             .pipe(
@@ -80,32 +82,25 @@ export class AuthService implements OnDestroy {
         if (this.loginLoading.value) return of('loading')
 
         this.loginLoading.next(true)
-        return timer(1000).pipe(
-            switchMap(() => {
-                if (this.validusername == request.userIdentifier &&
-                    this.validpass == request.password) {
-                    this.accessTokenSubject.next("valid")
-                    this.refreshTokenSubject.next("valid")
+        return this.http.post<LoginResponse>(`${this.API_URL}/login`, request)
+            .pipe(
+                tap((data) => {
+                    console.log(data)
+                    this.accessTokenSubject.next(data.accessToken)
+                    this.refreshTokenSubject.next(data.refreshToken)
+                    this.username = data.username
                     this.storeTokens()
-                    return of({
-                        accessToken: 'valid',
-                        refreshToken: 'valid',
-                    } as LoginResponse)
-                }
-
-                this.accessTokenSubject.next("")
-                this.refreshTokenSubject.next("")
-                this.deleteTokensFromStore()
-                return of('username or password is wrong')
-            }),
-            catchError(() => {
-                return of('username or password is wrong')
-            }),
-            finalize(() => {
-                this.loginLoading.next(false)
-            }),
-            takeUntil(this.destroy$)
-        )
+                }),
+                catchError((error) => {
+                    console.log("loginerror", error)
+                    this.deleteStore()
+                    return of('username or password is wrong')
+                }),
+                finalize(() => {
+                    this.loginLoading.next(false)
+                }),
+                takeUntil(this.destroy$)
+            )
     }
 
 }
@@ -123,5 +118,6 @@ interface LoginRequest {
 
 interface LoginResponse {
     accessToken: string,
-    refreshToken: string
+    refreshToken: string,
+    username: string
 }
