@@ -11,5 +11,9 @@ public class Category
     public required string Name { get; set; }
     [Required]
     [MaxLength(10)]
-    public required string Color { get; set; }
+    public required string Color { get; set; } = "#fff";
+
+    [Required]
+    public Guid UserId { get; set; }
+    public User? User { get; set; }
 }
