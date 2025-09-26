@@ -42,6 +42,16 @@ public class NotesController(
         return Ok(NoteToDTO(note));
     }
 
+    [HttpGet]
+    public IActionResult GetNotesPagination([FromQuery] string? lastNote, int noNotes)
+    {
+        var user = currentUser.GetUser();
+        if (user == null) return Unauthorized();
+
+        var notes = noteService.GetAllNotes(lastNote, noNotes, user);
+        return Ok(notes.Select(NoteToDTO));
+    }
+
     private static NoteDTO NoteToDTO(Note note)
     {
         return new NoteDTO

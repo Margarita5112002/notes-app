@@ -1,3 +1,4 @@
+using Microsoft.EntityFrameworkCore;
 using NotesApi.Data;
 using NotesApi.Models.Entities;
 using NotesApi.Models.Requests;
@@ -23,5 +24,29 @@ public class NoteService(
         context.Notes.Add(note);
         await context.SaveChangesAsync();
         return note;
+    }
+
+    public List<Note> GetAllNotes(string? lastNoteId, int noNotes, User user)
+    {
+        noNotes = Math.Clamp(noNotes, 1, 30);
+        Note? lastNode = null;
+        if (lastNoteId != null) lastNode = GetById(lastNoteId);
+
+        var query = context.Notes.AsQueryable();
+        if (lastNode != null)
+        {
+            query = query.Where(x => x.CreatedOn < lastNode.CreatedOn);
+        }
+        return query
+            .Where(x => x.UserId == user.Id)
+            .OrderByDescending(x => x.CreatedOn)
+            .Take(noNotes)
+            .Include(n => n.Category)
+            .ToList();
+    }
+
+    private Note? GetById(string id)
+    {
+        return context.Notes.FirstOrDefault(x => x.Id.ToString() == id);
     }
 }

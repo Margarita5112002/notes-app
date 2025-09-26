@@ -1,6 +1,7 @@
 @NotesApi_HostAddress = https://localhost:7060
-@AccessToken = eyJhbGciOiJIUzUxMiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1lIjoibWFnaTEyMzQ1IiwiaHR0cDovL3NjaGVtYXMueG1sc29hcC5vcmcvd3MvMjAwNS8wNS9pZGVudGl0eS9jbGFpbXMvZW1haWxhZGRyZXNzIjoiYUBjLmNvbSIsImh0dHA6Ly9zY2hlbWFzLnhtbHNvYXAub3JnL3dzLzIwMDUvMDUvaWRlbnRpdHkvY2xhaW1zL25hbWVpZGVudGlmaWVyIjoiNGRiZTJmMTQtYjAzMS00OTcwLTRmMWEtMDhkZGZiMmY0OTkzIiwianRpIjoiZjNmZDcwYzAtM2Q5OS00MzFmLWE4NTItOWZlMDQ1NzE2OTdjIiwiZXhwIjoxNzU4ODY3OTQ2LCJpc3MiOiJOb3RlcyBBUEkiLCJhdWQiOiJVc2VycyJ9.J4CmD1CdpF3dagJm80x7SSgyAkvyVdu07RePfBes4M5FSACedKgoskR0wUWxMyv-ZHhWqOpvEl_jFVrjQq1-RQ
-@RefreshToken = abde30b4-e327-4754-9d1d-e4e03ef3dd66-35891f20-ce39-4202-a78f-621d874fba40
+@AccessToken = eyJhbGciOiJIUzUxMiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1lIjoiZmxhYmJ5X2xvYiIsImh0dHA6Ly9zY2hlbWFzLnhtbHNvYXAub3JnL3dzLzIwMDUvMDUvaWRlbnRpdHkvY2xhaW1zL2VtYWlsYWRkcmVzcyI6ImNAYy5jb20iLCJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1laWRlbnRpZmllciI6IjdlNzBjYjlhLWQ0ODMtNGZkNy1kZGM5LTA4ZGRmYjFlOWY3MSIsImp0aSI6ImRkYTQxZjgwLTgyMDktNGY1OC1hNTBkLWU4MmNmMzM1MjM2YyIsImV4cCI6MTc1ODg2OTk4NCwiaXNzIjoiTm90ZXMgQVBJIiwiYXVkIjoiVXNlcnMifQ.HVUMoo3owqcR4Rw_TD9LgEd6umF49CsqmMRejsZsRSL7R9mVXsirBIXU6qBL3xohHs9jVyxzv_vJFvJcKTztOw
+@RefreshToken = 83b9d628-b3be-4475-a382-28bbcf099dca-e2dad587-afb4-419b-9a91-d2169ab0072d
+
 
 POST {{NotesApi_HostAddress}}/api/auth/register
 Content-Type: application/json
@@ -16,8 +17,8 @@ POST {{NotesApi_HostAddress}}/api/auth/login
 Content-Type: application/json
 
 {
-    "userIdentifier": "magi12345",
-    "password": "123123"
+    "userIdentifier": "flabby_lob",
+    "password": "123456"
 }
 
 ###
@@ -39,5 +40,10 @@ Authorization: Bearer {{AccessToken}}
 Content-Type: application/json
 
 {
-    "content": "some something"
+    "content": "some content",
+    "categoryName": "food"
 }
+
+###
+GET {{NotesApi_HostAddress}}/api/notes?noNotes=5&lastnote=
+Authorization: Bearer {{AccessToken}}
