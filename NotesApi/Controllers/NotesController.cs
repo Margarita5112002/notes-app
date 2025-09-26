@@ -27,6 +27,9 @@ public class NotesController(
         if (!string.IsNullOrEmpty(request.CategoryId))
         {
             category = categoryService.GetById(request.CategoryId);
+            if (category == null) return BadRequest("Couldn't find category");
+            if (category.UserId != user.Id)
+                return BadRequest();
         }
         else if (!string.IsNullOrEmpty(request.CategoryName))
         {
