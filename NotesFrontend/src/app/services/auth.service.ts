@@ -1,7 +1,7 @@
 import { HttpClient } from "@angular/common/http";
 import { inject, Injectable, OnDestroy } from "@angular/core";
 import { environment } from "../../environments/environment";
-import { BehaviorSubject, catchError, finalize, Observable, of, Subject, switchMap, takeUntil, tap, timer } from "rxjs";
+import { BehaviorSubject, catchError, finalize, map, Observable, of, Subject, switchMap, takeUntil, tap, throwError } from "rxjs";
 
 @Injectable({
     providedIn: 'root'
@@ -16,6 +16,8 @@ export class AuthService implements OnDestroy {
     private username: string | null = null
 
     private registerLoading = new BehaviorSubject<boolean>(false)
+
+    private refreshLoading = new BehaviorSubject<boolean>(false)
 
     private destroy$ = new Subject<void>();
 
@@ -44,7 +46,7 @@ export class AuthService implements OnDestroy {
         this.destroy$.complete();
     }
 
-    private storeTokens() {
+    private storeInfo() {
         const accessToken = this.accessTokenSubject.value
         const refreshToken = this.refreshTokenSubject.value
         localStorage.setItem('accessToken', accessToken)
@@ -52,7 +54,7 @@ export class AuthService implements OnDestroy {
         localStorage.setItem('username', this.username ?? "")
     }
 
-    private deleteStore() {
+    private deleteInfo() {
         localStorage.removeItem('accessToken')
         localStorage.removeItem('refreshToken')
         localStorage.removeItem('username')
@@ -85,15 +87,13 @@ export class AuthService implements OnDestroy {
         return this.http.post<LoginResponse>(`${this.API_URL}/login`, request)
             .pipe(
                 tap((data) => {
-                    console.log(data)
                     this.accessTokenSubject.next(data.accessToken)
                     this.refreshTokenSubject.next(data.refreshToken)
                     this.username = data.username
-                    this.storeTokens()
+                    this.storeInfo()
                 }),
                 catchError((error) => {
-                    console.log("loginerror", error)
-                    this.deleteStore()
+                    this.deleteInfo()
                     return of('username or password is wrong')
                 }),
                 finalize(() => {
@@ -101,6 +101,49 @@ export class AuthService implements OnDestroy {
                 }),
                 takeUntil(this.destroy$)
             )
+    }
+
+    refresh() {
+        if (this.refreshLoading.value)
+            return this.accessTokenSubject.asObservable()
+
+        const refreshToken = this.refreshTokenSubject.value
+        const accessToken = this.accessTokenSubject.value
+        if (refreshToken == null ||
+            accessToken == null ||
+            refreshToken.length <= 0 ||
+            accessToken.length <= 0
+        ) throw new Error("user is not logged")
+
+        this.refreshLoading.next(true)
+        const request: RefreshRequest = {
+            accessToken, refreshToken
+        }
+        return this.http.post<LoginResponse>(`${this.API_URL}/refresh`, request)
+            .pipe(
+                map(data => {
+                    console.log("refresh success")
+                    this.accessTokenSubject.next(data.accessToken)
+                    this.refreshTokenSubject.next(data.refreshToken)
+                    this.username = data.username
+                    this.storeInfo()
+                    return data.accessToken
+                }),
+                catchError(err => {
+                    console.log("refresh fail", err)
+                    this.deleteInfo()
+                    return throwError(() => err)
+                }),
+                finalize(() => {
+                    this.refreshLoading.next(false)
+                }),
+                takeUntil(this.destroy$)
+            )
+    }
+
+    ping() {
+        return this.http.get(`${this.API_URL}/ping`)
+            .pipe(takeUntil(this.destroy$))
     }
 
 }
@@ -120,4 +163,9 @@ interface LoginResponse {
     accessToken: string,
     refreshToken: string,
     username: string
+}
+
+interface RefreshRequest {
+    accessToken: string,
+    refreshToken: string,
 }
