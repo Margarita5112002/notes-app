@@ -1,6 +1,6 @@
 @NotesApi_HostAddress = https://localhost:7060
-@AccessToken = eyJhbGciOiJIUzUxMiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1lIjoiZmxhYmJ5X2xvYiIsImh0dHA6Ly9zY2hlbWFzLnhtbHNvYXAub3JnL3dzLzIwMDUvMDUvaWRlbnRpdHkvY2xhaW1zL2VtYWlsYWRkcmVzcyI6ImNAYy5jb20iLCJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1laWRlbnRpZmllciI6IjdlNzBjYjlhLWQ0ODMtNGZkNy1kZGM5LTA4ZGRmYjFlOWY3MSIsImp0aSI6ImRkYTQxZjgwLTgyMDktNGY1OC1hNTBkLWU4MmNmMzM1MjM2YyIsImV4cCI6MTc1ODg2OTk4NCwiaXNzIjoiTm90ZXMgQVBJIiwiYXVkIjoiVXNlcnMifQ.HVUMoo3owqcR4Rw_TD9LgEd6umF49CsqmMRejsZsRSL7R9mVXsirBIXU6qBL3xohHs9jVyxzv_vJFvJcKTztOw
-@RefreshToken = 83b9d628-b3be-4475-a382-28bbcf099dca-e2dad587-afb4-419b-9a91-d2169ab0072d
+@AccessToken = eyJhbGciOiJIUzUxMiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1lIjoiZmxhYmJ5X2xvYiIsImh0dHA6Ly9zY2hlbWFzLnhtbHNvYXAub3JnL3dzLzIwMDUvMDUvaWRlbnRpdHkvY2xhaW1zL2VtYWlsYWRkcmVzcyI6ImNAYy5jb20iLCJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1laWRlbnRpZmllciI6IjdlNzBjYjlhLWQ0ODMtNGZkNy1kZGM5LTA4ZGRmYjFlOWY3MSIsImp0aSI6ImY3NGVkZjIzLTZlZTctNDMyOS04ZjVmLTEwNjZiMTU0MDMyYSIsImV4cCI6MTc1OTA0MDM2MywiaXNzIjoiTm90ZXMgQVBJIiwiYXVkIjoiVXNlcnMifQ.bLBQuaCRWorcBTozB_G2cfqsqgAW7P6vLxljut0Zxgfjp7_YWBR_HkK7VXjEkqJycWZQMQPVXgZoOAZOr8pBqw
+@RefreshToken = 36092fe8-5de5-49b7-9b62-0453e642010a-4b434f98-a8ec-43b1-9769-2c707ab0b935
 
 
 POST {{NotesApi_HostAddress}}/api/auth/register
@@ -41,9 +41,14 @@ Content-Type: application/json
 
 {
     "content": "some content",
-    "categoryId": "18F4D6DFCC92145"
+    "categoryName": "important",
+    "categoryColor": "#f2f2f2"
 }
 
 ###
 GET {{NotesApi_HostAddress}}/api/notes?noNotes=5&lastnote=
+Authorization: Bearer {{AccessToken}}
+
+###
+GET {{NotesApi_HostAddress}}/api/categories
 Authorization: Bearer {{AccessToken}}

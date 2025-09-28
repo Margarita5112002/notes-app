@@ -30,4 +30,9 @@ public class CategoryService(
         return context.Categories
             .FirstOrDefault(c => c.Id.ToString() == id);
     }
+
+    public List<Category> GetAll(Guid userid)
+    {
+        return context.Categories.Where(c => c.UserId == userid).ToList();
+    }
 }
