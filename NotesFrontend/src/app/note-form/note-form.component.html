@@ -28,12 +28,12 @@
     </div>
     <label class="note-form__label">Category</label>
     <div class="note-form__category">
-      <app-combo-box maxlength="30" formControlName="category" [options]="options" />
+      <app-combo-box maxlength="30" formControlName="category" [options]="options()" />
       <input
         formControlName="categoryColor"
         class="note-form__color-picker"
         type="color"
-        value="#000"
+        [value]="displayColor()"
       />
     </div>
     <div class="note-form__buttons">

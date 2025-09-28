@@ -1,6 +1,6 @@
 @NotesApi_HostAddress = https://localhost:7060
-@AccessToken = eyJhbGciOiJIUzUxMiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1lIjoiZmxhYmJ5X2xvYiIsImh0dHA6Ly9zY2hlbWFzLnhtbHNvYXAub3JnL3dzLzIwMDUvMDUvaWRlbnRpdHkvY2xhaW1zL2VtYWlsYWRkcmVzcyI6ImNAYy5jb20iLCJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1laWRlbnRpZmllciI6IjdlNzBjYjlhLWQ0ODMtNGZkNy1kZGM5LTA4ZGRmYjFlOWY3MSIsImp0aSI6ImY3NGVkZjIzLTZlZTctNDMyOS04ZjVmLTEwNjZiMTU0MDMyYSIsImV4cCI6MTc1OTA0MDM2MywiaXNzIjoiTm90ZXMgQVBJIiwiYXVkIjoiVXNlcnMifQ.bLBQuaCRWorcBTozB_G2cfqsqgAW7P6vLxljut0Zxgfjp7_YWBR_HkK7VXjEkqJycWZQMQPVXgZoOAZOr8pBqw
-@RefreshToken = 36092fe8-5de5-49b7-9b62-0453e642010a-4b434f98-a8ec-43b1-9769-2c707ab0b935
+@AccessToken = eyJhbGciOiJIUzUxMiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1lIjoiTWFnaTUxMSIsImh0dHA6Ly9zY2hlbWFzLnhtbHNvYXAub3JnL3dzLzIwMDUvMDUvaWRlbnRpdHkvY2xhaW1zL2VtYWlsYWRkcmVzcyI6InpAei5jb20iLCJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1laWRlbnRpZmllciI6IjY0MWEwNWVkLWFhNjctNDMxMS1kN2Y2LTA4ZGRmZTU5NWM1YiIsImp0aSI6IjAxMzBlYTdlLTdmMzEtNGNhMC1hNzI2LTM2NTdkODE4ODljZCIsImV4cCI6MTc1OTA0MjA1NywiaXNzIjoiTm90ZXMgQVBJIiwiYXVkIjoiVXNlcnMifQ.1ZjoatPmjRmPytMVOLaxZrw8hwMJ3e3tmFKc5y32KjWXgTJmUGsMrkZvME8gdSN1m85_w5vArq5rN5Hnmecdag
+@RefreshToken = b1639600-391c-4acf-9bc4-ec689d5e19a7-cebf3c5e-b815-4258-accb-89c7fb4b16f5
 
 
 POST {{NotesApi_HostAddress}}/api/auth/register
@@ -17,7 +17,7 @@ POST {{NotesApi_HostAddress}}/api/auth/login
 Content-Type: application/json
 
 {
-    "userIdentifier": "flabby_lob",
+    "userIdentifier": "Magi511",
     "password": "123456"
 }
 
@@ -40,9 +40,9 @@ Authorization: Bearer {{AccessToken}}
 Content-Type: application/json
 
 {
-    "content": "some content",
-    "categoryName": "important",
-    "categoryColor": "#f2f2f2"
+    "content": "cats",
+    "categoryName": "cute",
+    "categoryColor": "#ff00ff"
 }
 
 ###
