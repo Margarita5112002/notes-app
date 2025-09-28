@@ -41,7 +41,7 @@ Content-Type: application/json
 
 {
     "content": "some content",
-    "categoryName": "food"
+    "categoryId": "18F4D6DFCC92145"
 }
 
 ###

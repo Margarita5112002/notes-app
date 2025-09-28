@@ -1,0 +1,80 @@
+.note-form {
+  display: flex;
+  flex-flow: column nowrap;
+  padding: 12px 15px;
+  gap: 1rem;
+  height: 100dvh;
+  min-height: 100dvh;
+}
+
+.note-form__title {
+  padding: 6px;
+  font-size: 1rem;
+  flex: 0 0 auto;
+  border-radius: 6px;
+  border: 2px var(--border-color) solid;
+}
+
+.note-form__input-group {
+  display: flex;
+  flex-flow: column nowrap;
+  gap: 0.5rem;
+}
+
+.note-form__label {
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+.note-form__content {
+  padding: 6px;
+  font-size: 1rem;
+  resize: vertical;
+  flex: 1 1 auto;
+  border-radius: 6px;
+  border: 2px var(--border-color) solid;
+  min-height: 10rem;
+
+  &.invalid {
+    border: 2px var(--primary-red) solid;
+  }
+}
+
+.note-form__category {
+  display: flex;
+  flex-flow: row wrap;
+}
+
+.note-form__color-picker {
+  border: 0;
+  height: 100%;
+}
+
+.note-form__buttons {
+  display: flex;
+  flex-flow: column nowrap;
+  gap: 16px;
+}
+
+.note-form__btn {
+  border-radius: 6px;
+  border: none;
+  padding: 8px 12px;
+  cursor: pointer;
+  font-weight: bold;
+  color: var(--primary-white);
+}
+
+.note-form__btn--submit {
+  background-color: var(--primary-red);
+
+  &.isDisabled {
+    cursor: not-allowed;
+    background-color: var(--primary-red-ligher);
+  }
+
+}
+
+.note-form__btn--cancel {
+  background-color: var(--primary-blue);
+}

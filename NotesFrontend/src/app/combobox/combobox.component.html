@@ -1,0 +1,39 @@
+<div class="combo-container" #comboContainer>
+<input 
+    #inputRef
+    class="combo-input"
+    [class.invalid]="isInvalid"
+    [placeholder]="placeholder()"
+    [value]="displayValue"
+    [disabled]="disabled()"
+    (keydown)="onKeyDown($event)"
+    (focus)="onFocus()"
+    (blur)="onBlur()"
+    type="text"
+    (input)="onInput($event)"
+    [attr.maxlength]="maxLength()"/>
+<div 
+    class="dropdown-arrow"
+    [class.open]="isOpen"
+    [class.disabled]="disabled()"
+    (click)="toggleDropdown()"></div>
+<div 
+    class="options-list"
+    [class.show]="isOpen"
+    *ngIf="isOpen"
+    >
+    @for (option of filteredOptions; track $index) {
+        <div
+            class="option-item"
+            [class.hightlighted]="selectedIndex == $index"
+            (click)="selectOption(option)"
+            (mouseenter)="selectedIndex = $index">
+            {{option}}
+        </div>
+    }
+    <div
+        *ngIf="filteredOptions.length == 0"
+        class="no-options">No matching options</div>
+</div>
+
+</div>

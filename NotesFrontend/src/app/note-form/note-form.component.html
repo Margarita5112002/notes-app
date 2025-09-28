@@ -1,0 +1,54 @@
+<div class="container">
+  <form class="note-form" [formGroup]="noteForm" (ngSubmit)="onSubmit()">
+    <div class="note-form__input-group">
+      <label class="note-form__label" for="note-form__title">Note Title</label>
+      <input
+        formControlName="title"
+        id="note-form__title"
+        class="note-form__title"
+        type="text"
+        name="title"
+        placeholder="Enter note title..."
+        maxlength="150"
+      />
+    </div>
+    <div class="note-form__input-group">
+      <label class="note-form__label" for="note-form__content">
+        Note Content
+      </label>
+      <textarea
+        formControlName="content"
+        id="note-form__content"
+        class="note-form__content"
+        [class.invalid]="contentControl.invalid && contentControl.dirty"
+        name="content"
+        placeholder="Write the note content ..."
+
+      ></textarea>
+    </div>
+    <label class="note-form__label">Category</label>
+    <div class="note-form__category">
+      <app-combo-box maxlength="30" formControlName="category" [options]="options" />
+      <input
+        formControlName="categoryColor"
+        class="note-form__color-picker"
+        type="color"
+        value="#000"
+      />
+    </div>
+    <div class="note-form__buttons">
+      <input
+        [disabled]="noteForm.invalid"
+        class="note-form__btn note-form__btn--submit"
+        [class.isDisabled]="noteForm.invalid"
+        type="submit"
+        value="Save"
+      />
+      <input
+        class="note-form__btn note-form__btn--cancel"
+        type="button"
+        value="Cancel"
+      />
+    </div>
+  </form>
+</div>

@@ -19,5 +19,10 @@ export const routes: Routes = [
         path: 'home',
         loadComponent: () => import('./home/home.component').then(c => c.HomeComponent),
         canActivate: [authGuard]
+    },
+    {
+        path: 'new-note',
+        loadComponent: () => import('./note-form/note-form.component').then(c => c.NoteFormComponent),
+        canActivate: [authGuard]
     }
 ];

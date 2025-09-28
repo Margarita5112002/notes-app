@@ -3,13 +3,16 @@
 
 :root {
     --primary-pink: hsla(346, 84%, 61%, 1);
+    --primary-red-ligher: hsla(0, 100%, 81%, 1);
     --primary-red: hsla(0, 100%, 61%, 1);
     --primary-yellow: hsla(42, 100%, 70%, 1);
     --primary-green: hsla(164, 95%, 43%, 1);
+    --primary-blue-ligher: hsla(232, 100%, 85%, 1);
     --primary-blue: hsla(232, 100%, 65%, 1);
     --primary-blue-grayer: hsla(232, 100%, 85%, 1);
     --primary-white: hsla(278, 100%, 98%, 1);
     --primary-gray: hsla(0, 0%, 45%, 1);
+    --border-color: #ddd;
 }
 
 * {
