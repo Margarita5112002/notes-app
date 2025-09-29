@@ -1,6 +1,5 @@
-import { Component, inject, OnInit } from "@angular/core";
+import { Component } from "@angular/core";
 import { NotesListComponent } from "./notes-list/notes-list.component";
-import { AuthService } from "../services/auth.service";
 
 @Component({
     selector: 'app-home',
