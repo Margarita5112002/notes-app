@@ -8,19 +8,6 @@ import { AuthService } from "../services/auth.service";
     templateUrl: './home.component.html',
     imports: [NotesListComponent]
 })
-export class HomeComponent implements OnInit{
-    
-    authService = inject(AuthService)
-
-    ngOnInit(): void {
-        this.authService.ping().subscribe({
-            next: (d) => {
-                console.log("ping success", d)
-            },
-            error: (err) => {
-                console.log("ping error", err)
-            }
-        })
-    }
+export class HomeComponent {
 
 }

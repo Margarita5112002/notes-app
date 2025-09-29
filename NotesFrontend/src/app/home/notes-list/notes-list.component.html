@@ -1,4 +1,5 @@
 <div class="container">
+    <div class="notes-list">
     @for (note of notes(); track $index) {
         <div class="note-card">
             <div class="note-card__category">
@@ -24,8 +25,11 @@
             </div>
         </div>
     }
-
     @if (canGetMoreNotes()) {
         <button (click)="loadMoreNotes()">Load More</button>
     }
+</div>
+
+<button (click)="createNewNote()" class="create-note-btn">+</button>
+    
 </div>

@@ -4,6 +4,7 @@ import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { CategoryService } from '../services/category.service';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { CreateNoteRequest, NoteService } from '../services/note.service';
+import { Router } from '@angular/router';
 
 @Component({
     selector: 'app-note-form',
@@ -12,6 +13,7 @@ import { CreateNoteRequest, NoteService } from '../services/note.service';
     styleUrl: './note-form.component.css'
 })
 export class NoteFormComponent {
+    private router = inject(Router)
     private readonly DEFAULT_COLOR = "#ffffff"
     private categoryService = inject(CategoryService)
     private noteService = inject(NoteService)
@@ -91,6 +93,10 @@ export class NoteFormComponent {
             }
         })
 
+    }
+
+    onCancel() {
+        this.router.navigate(['/'])
     }
 
 }

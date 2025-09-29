@@ -2,6 +2,7 @@ import { Component, inject } from "@angular/core";
 import { NoteService } from "../../services/note.service";
 import { toSignal } from "@angular/core/rxjs-interop";
 import { DatePipe } from "@angular/common";
+import { Router } from "@angular/router";
 
 @Component({
     selector: 'app-notes-list',
@@ -10,6 +11,7 @@ import { DatePipe } from "@angular/common";
     imports: [DatePipe]
 })
 export class NotesListComponent {
+    private router = inject(Router)
     private noteService = inject(NoteService)
 
     notes = toSignal(this.noteService.notes, {
@@ -19,6 +21,10 @@ export class NotesListComponent {
 
     loadMoreNotes() {
         this.noteService.loadMoreNotes().subscribe()
+    }
+
+    createNewNote() {
+        this.router.navigate(['/', 'new-note'])
     }
 
 }
