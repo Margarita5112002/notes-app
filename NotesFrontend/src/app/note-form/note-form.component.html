@@ -38,7 +38,7 @@
     </div>
     <div class="note-form__buttons">
       <input
-        [disabled]="noteForm.invalid"
+        [disabled]="noteForm.invalid || loading()"
         class="note-form__btn note-form__btn--submit"
         [class.isDisabled]="noteForm.invalid"
         type="submit"

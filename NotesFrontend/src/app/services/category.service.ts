@@ -41,10 +41,14 @@ export class CategoryService implements OnDestroy {
         this.destroy$.complete()
     }
 
+    addCategory(category: Category) {
+        const currCategories= this.categories$.value
+        this.categories$.next([...currCategories, category])
+    }
 
 }
 
-interface Category {
+export interface Category {
     id: string,
     name: string,
     color: string
