@@ -1,3 +1,31 @@
-<div>
-    notes list
+<div class="container">
+    @for (note of notes(); track $index) {
+        <div class="note-card">
+            <div class="note-card__category">
+                {{note.category?.name}}
+            </div>
+            <h1 class="note-card__title">
+                @if (note.title) {
+                    {{note.title}}
+                } @else { 
+                    {{note.content.substring(0, 30)}}
+                }
+            </h1>
+            <div class="note-card__content">
+                {{note.content.substring(0, 150)}}
+            </div>
+            <div class="note-card__dates">
+                <span>
+                    Created On {{note.createdOn | date : "d MMM y, hh:mm"}}
+                </span>
+                <span>
+                    Last Edit {{note.updatedOn| date : "d MMM y, hh:mm"}}
+                </span>
+            </div>
+        </div>
+    }
+
+    @if (canGetMoreNotes()) {
+        <button (click)="loadMoreNotes()">Load More</button>
+    }
 </div>
