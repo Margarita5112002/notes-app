@@ -1,5 +1,6 @@
 using System.Text;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.AspNetCore.Http.Features;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using NotesApi.Data;
@@ -9,6 +10,11 @@ using NotesApi.Services;
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
+
+builder.Services.Configure<FormOptions>(options =>
+{
+    options.MultipartBodyLengthLimit = 10 * 1024 * 1024;
+});
 
 builder.Services.AddHttpContextAccessor();
 builder.Services
@@ -22,6 +28,7 @@ builder.Services.AddScoped<IAuthService, AuthService>();
 builder.Services.AddScoped<ICategoryService, CategoryService>();
 builder.Services.AddScoped<ICurrentUser, CurrentUser>();
 builder.Services.AddScoped<INoteService, NoteService>();
+builder.Services.AddScoped<IImageService, ImageService>();
 
 var jwtsettings = builder.Configuration.GetSection("JwtSettings").Get<JwtSettings>();
 var tokenValidationParameters = new TokenValidationParameters

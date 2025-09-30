@@ -6,6 +6,7 @@ public class NoteDTO
     public string? Title { get; set; }
     public required string Content { get; set; }
     public CategoryDTO? Category { get; set; } = null;
+    public string? ImagePath { get; set; } = null;
     public DateTime CreatedOn { get; set; }
     public DateTime UpdatedOn { get; set; }
 }

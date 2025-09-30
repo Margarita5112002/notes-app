@@ -26,6 +26,8 @@ export class NoteFormComponent {
         'categoryColor': ['#000']
     })
 
+    imageFile: File | undefined = undefined
+
     loading = toSignal(this.noteService.loadingCreate)
 
     categories = toSignal(this.categoryService.categories, {
@@ -78,6 +80,9 @@ export class NoteFormComponent {
             newnote.categoryColor = this.noteForm.value.categoryColor ?? this.DEFAULT_COLOR
             createNewCategory = true
         }
+        if(this.imageFile) {
+            newnote.image = this.imageFile
+        }
 
         this.noteService.create(newnote)?.subscribe({
             next: (note) => {
@@ -97,6 +102,16 @@ export class NoteFormComponent {
 
     onCancel() {
         this.router.navigate(['/'])
+    }
+
+    onFileChange(event: Event) {
+        const target = event.target as HTMLInputElement
+        if(target.files) {
+            const selectedFiles = Array.from(target.files)
+            if (selectedFiles.length > 0) {
+                this.imageFile = selectedFiles[0]
+            }
+        }
     }
 
 }

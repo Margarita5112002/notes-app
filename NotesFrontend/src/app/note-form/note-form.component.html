@@ -36,6 +36,12 @@
         [value]="displayColor()"
       />
     </div>
+    <div class="note-form__input-group">
+        <input 
+            type="file"
+            accept="image/*"
+            (change)="onFileChange($event)"/>
+    </div>
     <div class="note-form__buttons">
       <input
         [disabled]="noteForm.invalid || loading()"

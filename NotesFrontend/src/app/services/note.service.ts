@@ -38,7 +38,7 @@ export class NoteService implements OnDestroy {
     }
 
     loadMoreNotes() {
-        if (this.loadingRead$.value || 
+        if (this.loadingRead$.value ||
             !this.canGetMoreNotes$.value) return this.notes
 
         this.loadingRead$.next(true)
@@ -48,8 +48,8 @@ export class NoteService implements OnDestroy {
             .set("lastnote", this.oldestNote?.id ?? '')
         return this.http.get<Note[]>(this.API_URL, { params })
             .pipe(
-                tap((notes) => { 
-                    if(notes.length < this.PER_NOTES) {
+                tap((notes) => {
+                    if (notes.length < this.PER_NOTES) {
                         this.canGetMoreNotes$.next(false)
                     }
                     this.handleNewNotes(notes)
@@ -68,7 +68,20 @@ export class NoteService implements OnDestroy {
 
         this.loadingCreate$.next(true)
 
-        return this.http.post<Note>(this.API_URL, request)
+        const formData = new FormData();
+
+        if(request.title) formData.append('title', request.title)
+        formData.append('content', request.content)
+        if(request.categoryId) 
+            formData.append('categoryId', request.categoryId)
+        if(request.categoryName) 
+            formData.append('categoryName', request.categoryName)
+        if(request.categoryColor) 
+            formData.append('categoryColor', request.categoryColor)
+        if(request.image)
+            formData.append('image', request.image)
+
+        return this.http.post<Note>(this.API_URL, formData)
             .pipe(
                 tap((data) => {
                     this.handleNewNote(data)
@@ -83,7 +96,7 @@ export class NoteService implements OnDestroy {
     private handleNewNotes(newNotes: Note[]) {
         newNotes.sort()
         this.oldestNote = newNotes[newNotes.length - 1]
-        
+
         const newNotesVal = [...this.notes$.value, ...newNotes]
         this.notes$.next(newNotesVal)
     }
@@ -100,7 +113,8 @@ export interface CreateNoteRequest {
     content: string,
     categoryId?: string,
     categoryName?: string,
-    categoryColor?: string
+    categoryColor?: string,
+    image?: File
 }
 
 export interface Note {

@@ -9,16 +9,18 @@ public class NoteService(
     ApplicationDbContext context
 ) : INoteService
 {
-    public async Task<Note> CreateNote(CreateNoteRequest request, User user, Category? category)
+    public async Task<Note> CreateNote(CreateNoteRequest request, User user, Category? category, string? imagePath = null)
     {
+        var now = DateTime.UtcNow;
         var note = new Note
         {
             Title = request.Title,
             Content = request.Content,
             CategoryId = category?.Id,
             UserId = user.Id,
-            CreatedOn = DateTime.UtcNow,
-            UpdatedOn = DateTime.UtcNow
+            CreatedOn = now,
+            UpdatedOn = now,
+            ImagePath = imagePath
         };
 
         context.Notes.Add(note);

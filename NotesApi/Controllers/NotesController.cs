@@ -1,4 +1,5 @@
 using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Http.Features;
 using Microsoft.AspNetCore.Mvc;
 using NotesApi.Models.DataTransferObjects;
 using NotesApi.Models.Entities;
@@ -13,15 +14,21 @@ namespace NotesApi.Controllers;
 public class NotesController(
     ICurrentUser currentUser,
     ICategoryService categoryService,
-    INoteService noteService
+    INoteService noteService,
+    IImageService imageService
 ) : ControllerBase
 {
 
     [HttpPost]
-    public async Task<IActionResult> CreateNote([FromBody] CreateNoteRequest request)
+    public async Task<IActionResult> CreateNote([FromForm] CreateNoteRequest request, CancellationToken cancellationToken)
     {
         var user = currentUser.GetUser();
         if (user == null) return Unauthorized();
+
+        if (!Request.HasFormContentType)
+        {
+            return BadRequest("Doesn't use a form request");
+        }
 
         Category? category = null;
         if (!string.IsNullOrEmpty(request.CategoryId))
@@ -40,7 +47,27 @@ public class NotesController(
             );
         }
 
-        var note = await noteService.CreateNote(request, user, category);
+        string? imagePath = null;
+        if (request.Image != null)
+        {
+            var errors = imageService.ValidateImage(request.Image);
+            if (errors.Count > 0)
+            {
+                return Problem(
+                    title: "Error uploading image",
+                    detail: "Error validating image",
+                    instance: HttpContext.Request.Path,
+                    statusCode: StatusCodes.Status400BadRequest,
+                    extensions: new Dictionary<string, object?>
+                    {
+                        { "Image", errors }
+                    }
+                );
+            }
+            imagePath = await imageService.UploadImage(request.Image, cancellationToken);
+        }
+
+        var note = await noteService.CreateNote(request, user, category, imagePath);
 
         return Ok(NoteToDTO(note));
     }
@@ -65,17 +92,19 @@ public class NotesController(
             Category = CategoryToDTO(note.Category),
             CreatedOn = note.CreatedOn,
             UpdatedOn = note.UpdatedOn,
+            ImagePath = note.ImagePath,
         };
     }
 
-    private static CategoryDTO? CategoryToDTO(Category? category) {
+    private static CategoryDTO? CategoryToDTO(Category? category)
+    {
         if (category == null) return null;
         return new CategoryDTO
         {
             Id = category.Id.ToString(),
             Name = category.Name,
             Color = category.Color,
-        };  
+        };
     }
 
 }
