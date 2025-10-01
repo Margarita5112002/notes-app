@@ -26,12 +26,22 @@
         {{ note.content.substring(0, 30) }}
         }
       </h1>
+      <div *ngIf="note.imagePath" class="note-card__image">
+        @if(getImage(note.imagePath) | async; as image){ @if (image) { @if
+        (image.loading) {
+        <span>loading image...</span>
+        } @else if (image.error) {
+        <span>error loading image :C </span>
+        } @else if (image.imageUrl) {
+        <img [src]="image.imageUrl" width="250" height="250"/>
+        } } }
+      </div>
       <div class="note-card__content">
         {{ note.content.substring(0, 150) }}
       </div>
       <div class="note-card__dates">
-        <span> Created On {{ note.createdOn | date : "d MMM y, hh:mm" }} </span>
-        <span> Last Edit {{ note.updatedOn | date : "d MMM y, hh:mm" }} </span>
+        <span> Created On {{ note.createdOn | date : "d MMM y, hh:mm a" }} </span>
+        <span> Last Edit {{ note.updatedOn | date : "d MMM y, hh:mm a" }} </span>
       </div>
     </div>
     } @if (canGetMoreNotes()) {
@@ -39,5 +49,11 @@
     }
   </div>
 
-  <button (click)="createNewNote()" title="Create A New Note" class="create-note-btn">+</button>
+  <button
+    (click)="createNewNote()"
+    title="Create A New Note"
+    class="create-note-btn"
+  >
+    +
+  </button>
 </div>

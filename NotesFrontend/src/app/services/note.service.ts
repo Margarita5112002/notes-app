@@ -8,6 +8,7 @@ import { HttpClient, HttpParams } from "@angular/common/http";
     providedIn: 'root'
 })
 export class NoteService implements OnDestroy {
+    public readonly IMAGE_URL = `${environment.apiUrl}/images/`
     private readonly API_URL = `${environment.apiUrl}/notes`
     private readonly http = inject(HttpClient)
 
@@ -123,5 +124,6 @@ export interface Note {
     content: string,
     createdOn: string,
     updatedOn: string,
-    category?: Category
+    category?: Category,
+    imagePath: string | null
 }
