@@ -31,9 +31,9 @@
         (image.loading) {
         <span>loading image...</span>
         } @else if (image.error) {
-        <span>error loading image :C </span>
+        <span class="note-card__image-error">error loading image :C </span>
         } @else if (image.imageUrl) {
-        <img [src]="image.imageUrl" width="250" height="250"/>
+        <img [src]="image.imageUrl" />
         } } }
       </div>
       <div class="note-card__content">

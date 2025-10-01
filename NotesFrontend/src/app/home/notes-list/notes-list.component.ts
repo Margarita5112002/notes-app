@@ -1,7 +1,7 @@
 import { Component, inject } from "@angular/core";
 import { NoteService } from "../../services/note.service";
 import { toSignal } from "@angular/core/rxjs-interop";
-import { AsyncPipe, DatePipe, NgIf, NgOptimizedImage } from "@angular/common";
+import { AsyncPipe, DatePipe, NgIf } from "@angular/common";
 import { Router } from "@angular/router";
 import { ImageService } from "../../services/image.service";
 
