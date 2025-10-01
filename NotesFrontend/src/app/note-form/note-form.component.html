@@ -23,12 +23,15 @@
         [class.invalid]="contentControl.invalid && contentControl.dirty"
         name="content"
         placeholder="Write the note content ..."
-
       ></textarea>
     </div>
     <label class="note-form__label">Category</label>
     <div class="note-form__category">
-      <app-combo-box maxlength="30" formControlName="category" [options]="options()" />
+      <app-combo-box
+        maxlength="30"
+        formControlName="category"
+        [options]="options()"
+      />
       <input
         formControlName="categoryColor"
         class="note-form__color-picker"
@@ -37,10 +40,34 @@
       />
     </div>
     <div class="note-form__input-group">
-        <input 
-            type="file"
-            accept="image/*"
-            (change)="onFileChange($event)"/>
+      <label class="note-form__label">Note Image</label>
+      <input
+        #imageInput
+        id="imageInput"
+        type="file"
+        accept="image/*"
+        (change)="onFileChange($event)"
+        style="display: none"
+      />
+      <div
+        class="image-upload"
+        [class.isDragOver]="isDragOver"
+        id="imageUpload"
+        (dragover)="onDragOver($event)"
+        (dragleave)="onDragLeave($event)"
+        (drop)="onDrop($event)"
+        (click)="imageInput.click()"
+      >
+        <div class="upload-placeholder" id="uploadPlaceholder">
+          @if (imagePreview) {
+          <img class="image-preview" [src]="imagePreview" />
+          } @else {
+          <div class="upload-icon">📷</div>
+          <p><strong>Click to upload</strong> or drag and drop</p>
+          <p>PNG, JPG or JPEG up to 10 MB</p>
+          }
+        </div>
+      </div>
     </div>
     <div class="note-form__buttons">
       <input

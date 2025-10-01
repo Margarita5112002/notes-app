@@ -27,6 +27,7 @@ export class NoteFormComponent {
     })
 
     imageFile: File | undefined = undefined
+    imagePreview: string | ArrayBuffer | null | undefined = null
 
     loading = toSignal(this.noteService.loadingCreate)
 
@@ -88,7 +89,10 @@ export class NoteFormComponent {
             next: (note) => {
                 alert('note saved')
                 this.noteForm.reset()
-                this.noteForm.controls.categoryColor.setValue(this.DEFAULT_COLOR)
+                this.noteForm.controls
+                    .categoryColor.setValue(this.DEFAULT_COLOR)
+                this.imageFile = undefined
+                this.imagePreview = null
                 if(createNewCategory && note.category != null) {
                     this.categoryService.addCategory(note.category)
                 }
@@ -109,9 +113,38 @@ export class NoteFormComponent {
         if(target.files) {
             const selectedFiles = Array.from(target.files)
             if (selectedFiles.length > 0) {
-                this.imageFile = selectedFiles[0]
+                this.handleFileUpload(selectedFiles[0])
             }
         }
+    }
+
+    isDragOver = false
+    onDragOver(event: DragEvent) {
+        event.preventDefault()
+        this.isDragOver = true
+    }
+
+    onDragLeave(event: DragEvent) {
+        event.preventDefault()
+        this.isDragOver = false
+    }
+
+    onDrop(event: DragEvent) {
+        event.preventDefault()
+        const files = event.dataTransfer?.files
+        if(files && files.length > 0) {
+            this.handleFileUpload(files[0])
+        }
+        this.isDragOver = false
+    }
+
+    private handleFileUpload(file: File) {
+        this.imageFile = file
+        const reader = new FileReader()
+        reader.onload = (e) => {
+            this.imagePreview = e.target?.result
+        }
+        reader.readAsDataURL(file)
     }
 
 }
