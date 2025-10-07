@@ -57,10 +57,15 @@
           Last Edit {{ note.updatedOn | date : "d MMM y, hh:mm a" }}
         </span>
       </div>
+      <div class="note-card__btns">
+        <button class="note-card__delete" type="button" (click)="onDeleteNote(note.id)">
+            <mat-icon class="note-card__delete-icon">delete</mat-icon>
+        </button>
+      </div>
     </div>
-    } @if (canGetMoreNotes() && !searching()) {
+    } } @if (canGetMoreNotes() && !searching()) {
     <button (click)="loadMoreNotes()">Load More</button>
-    } }
+    }
   </div>
 
   <button

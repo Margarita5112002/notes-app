@@ -1,15 +1,16 @@
 import { Component, computed, inject, signal } from "@angular/core";
-import { Note, NoteService } from "../../services/note.service";
+import { NoteService } from "../../services/note.service";
 import { toSignal } from "@angular/core/rxjs-interop";
 import { AsyncPipe, DatePipe, NgIf } from "@angular/common";
 import { Router } from "@angular/router";
 import { ImageService } from "../../services/image.service";
+import {MatIconModule} from '@angular/material/icon';
 
 @Component({
     selector: 'app-notes-list',
     templateUrl: './notes-list.component.html',
     styleUrl: './notes-list.component.css',
-    imports: [DatePipe, AsyncPipe, NgIf]
+    imports: [DatePipe, AsyncPipe, NgIf, MatIconModule]
 })
 export class NotesListComponent {
     private router = inject(Router)
@@ -52,6 +53,11 @@ export class NotesListComponent {
             this.searching.set(false)
         }
         
+    }
+
+    onDeleteNote(id: string) {
+        if(confirm("are you really want to delete this note?"))
+            this.noteService.deleteNote(id).subscribe()
     }
 
 }

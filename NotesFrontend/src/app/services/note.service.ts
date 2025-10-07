@@ -136,6 +136,17 @@ export class NoteService implements OnDestroy {
         this.notes$.next([note, ...currNotes])
     }
 
+    deleteNote(noteId: string) {
+        return this.http.delete(`${this.API_URL}/${noteId}`)
+            .pipe(
+                tap(() => {
+                    const currNotes = this.notes$.value
+                    this.notes$.next(currNotes.filter(n => n.id != noteId))
+                }),
+                takeUntil(this.destroy$)
+            )
+    }
+
 }
 
 export interface CreateNoteRequest {

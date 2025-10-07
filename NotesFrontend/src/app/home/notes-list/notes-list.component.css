@@ -95,6 +95,26 @@
   font-size: 0.8rem;
 }
 
+.note-card__btns {
+    margin-top: 20px;
+    align-self: flex-end;
+}
+
+.note-card__delete {
+    display: flex;
+    flex-flow: column nowrap;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 2rem;
+    background: none;
+    border: none;
+}
+
+.note-card__delete-icon {
+    color: var(--primary-red);
+}
+
 .create-note-btn {
   display: flex;
   align-items: center;
