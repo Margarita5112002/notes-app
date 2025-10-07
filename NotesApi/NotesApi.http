@@ -1,6 +1,6 @@
 @NotesApi_HostAddress = https://localhost:7060
-@AccessToken = eyJhbGciOiJIUzUxMiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1lIjoiTWFnaTUxMSIsImh0dHA6Ly9zY2hlbWFzLnhtbHNvYXAub3JnL3dzLzIwMDUvMDUvaWRlbnRpdHkvY2xhaW1zL2VtYWlsYWRkcmVzcyI6InpAei5jb20iLCJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1laWRlbnRpZmllciI6IjY0MWEwNWVkLWFhNjctNDMxMS1kN2Y2LTA4ZGRmZTU5NWM1YiIsImp0aSI6IjAzNWYxYzI2LWY5ZmEtNDA2My1hYjZkLTliNThhNjY0N2NhZiIsImV4cCI6MTc1OTgxMzE2NywiaXNzIjoiTm90ZXMgQVBJIiwiYXVkIjoiVXNlcnMifQ.OvvwjJcSypisyuIRGcwymF-UTWKI3WRFZfUaSV7zYRfmDWRfFMF7ghfFCRs_j_IqKfK4pnbXLEKwS3WXCG4bMQ
-@RefreshToken = 76bbec6d-c481-48b7-9c51-52d624b66a71-a27526c1-1f55-437c-8f03-4ea4db1ad869
+@AccessToken = eyJhbGciOiJIUzUxMiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1lIjoiTWFnaTUxMSIsImh0dHA6Ly9zY2hlbWFzLnhtbHNvYXAub3JnL3dzLzIwMDUvMDUvaWRlbnRpdHkvY2xhaW1zL2VtYWlsYWRkcmVzcyI6InpAei5jb20iLCJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1laWRlbnRpZmllciI6IjY0MWEwNWVkLWFhNjctNDMxMS1kN2Y2LTA4ZGRmZTU5NWM1YiIsImp0aSI6ImQzZThmYThhLTE1YWUtNDU4Ny1hMzZhLTY4NjhjOGUxMWRhYyIsImV4cCI6MTc1OTgxNzIyOSwiaXNzIjoiTm90ZXMgQVBJIiwiYXVkIjoiVXNlcnMifQ.quddlDKKoO9V9Te2ID_tkuUlB31nDP_tHBzAexRnswJXbnFsD9dzh0mX4sEoUNMMoXJNT01ActyCSdQ1fGMnVQ
+@RefreshToken = 4580e463-3dc9-45bc-ac46-69d0ca43bc21-055edbeb-6184-4244-8191-14e423d81921
 
 POST {{NotesApi_HostAddress}}/api/auth/register
 Content-Type: application/json
@@ -45,8 +45,13 @@ Content-Type: application/json
 }
 
 ###
-GET {{NotesApi_HostAddress}}/api/notes?noNotes=5&lastnote=&search=eros 
+GET {{NotesApi_HostAddress}}/api/notes?noNotes=5&lastnote=
 Authorization: Bearer {{AccessToken}}
+
+###
+DELETE {{NotesApi_HostAddress}}/api/notes/8fd40074-935a-4738-5f92-08ddfcc43715
+Authorization: Bearer {{AccessToken}}
+
 
 ###
 GET {{NotesApi_HostAddress}}/api/categories

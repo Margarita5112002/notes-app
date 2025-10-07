@@ -10,4 +10,6 @@ public interface IImageService
 
     public List<string> ValidateImage(IFormFile file);
     public Task<string> UploadImage(IFormFile file, CancellationToken cancellationToken);
+    public void DeleteFile(string filename);
+
 }

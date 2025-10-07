@@ -72,6 +72,34 @@ public class NotesController(
         return Ok(NoteToDTO(note));
     }
 
+    [HttpDelete("{id}")]
+    public async Task<IActionResult> DeleteNote(string id)
+    {
+        var user = currentUser.GetUser();
+        if (user == null) return Unauthorized();
+
+        var note = noteService.GetById(id);
+        if (note == null) return NotFound();
+        if (note.UserId != user.Id) return Unauthorized();
+
+        if (note.ImagePath != null)
+        {
+            try
+            {
+                imageService.DeleteFile(note.ImagePath);
+            } catch {
+                return Problem(
+                    detail: "Error deleting image",
+                    instance: HttpContext.Request.Path,
+                    statusCode: StatusCodes.Status500InternalServerError
+                );
+            }
+        }
+
+        await noteService.DeleteNote(note);
+        return NoContent();
+    }
+
     [HttpGet]
     public IActionResult GetNotesPagination([FromQuery] string? lastNote, int noNotes, string? search)
     {

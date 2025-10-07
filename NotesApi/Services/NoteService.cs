@@ -53,8 +53,14 @@ public class NoteService(
             .ToList();
     }
 
-    private Note? GetById(string id)
+    public Note? GetById(string id)
     {
         return context.Notes.FirstOrDefault(x => x.Id.ToString() == id);
+    }
+
+    public async Task DeleteNote(Note note)
+    {
+        context.Notes.Remove(note);
+        await context.SaveChangesAsync();
     }
 }

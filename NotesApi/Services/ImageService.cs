@@ -37,4 +37,15 @@ public class ImageService : IImageService
         return newFileName;
     }
 
+    public void DeleteFile(string filename)
+    {
+        var uploadsFolder = Path.Combine(Directory.GetCurrentDirectory(), IImageService.ImagesPath);
+        var filePath = Path.Combine(uploadsFolder, filename);
+
+        if (File.Exists(filePath))
+        {
+            File.Delete(filePath);
+        }
+    }
+
 }
