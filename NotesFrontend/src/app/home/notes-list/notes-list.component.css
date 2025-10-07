@@ -2,6 +2,14 @@
   padding: 20px;
 }
 
+.search-notes__input {
+    border-radius: 6px;
+    padding: 6px;
+    width: 100%;
+    margin-bottom: 20px;
+    border: 2px var(--border-color) solid;
+}
+
 .notes-list {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));

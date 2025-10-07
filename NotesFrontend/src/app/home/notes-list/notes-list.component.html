@@ -1,6 +1,16 @@
 <div class="container">
+  <div class="search-notes">
+    <input
+      class="search-notes__input"
+      type="text"
+      placeholder="Search for a note..."
+      (change)="onSearchQueryChange($event)"
+    />
+  </div>
   <div class="notes-list">
-    @for (note of notes(); track $index) {
+    @if (emptyNotes()) {
+    <div>No notes found</div>
+    } @else { @for (note of notes(); track $index) {
     <div class="note-card">
       @if (note.category) {
       <div
@@ -40,13 +50,17 @@
         {{ note.content.substring(0, 150) }}
       </div>
       <div class="note-card__dates">
-        <span> Created On {{ note.createdOn | date : "d MMM y, hh:mm a" }} </span>
-        <span> Last Edit {{ note.updatedOn | date : "d MMM y, hh:mm a" }} </span>
+        <span>
+          Created On {{ note.createdOn | date : "d MMM y, hh:mm a" }}
+        </span>
+        <span>
+          Last Edit {{ note.updatedOn | date : "d MMM y, hh:mm a" }}
+        </span>
       </div>
     </div>
-    } @if (canGetMoreNotes()) {
+    } @if (canGetMoreNotes() && !searching()) {
     <button (click)="loadMoreNotes()">Load More</button>
-    }
+    } }
   </div>
 
   <button

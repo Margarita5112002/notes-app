@@ -1,5 +1,5 @@
-import { Component, inject } from "@angular/core";
-import { NoteService } from "../../services/note.service";
+import { Component, computed, inject, signal } from "@angular/core";
+import { Note, NoteService } from "../../services/note.service";
 import { toSignal } from "@angular/core/rxjs-interop";
 import { AsyncPipe, DatePipe, NgIf } from "@angular/common";
 import { Router } from "@angular/router";
@@ -16,10 +16,19 @@ export class NotesListComponent {
     private noteService = inject(NoteService)
     private imageService = inject(ImageService)
 
-    notes = toSignal(this.noteService.notes, {
+    allNotes = toSignal(this.noteService.notes, {
+        initialValue: []
+    })
+    foundNotes = toSignal(this.noteService.foundNotes, {
         initialValue: []
     })
     canGetMoreNotes = toSignal(this.noteService.canGetMoreNotes)
+    searching = signal(false)
+    notes = computed(() => {
+        if(this.searching()) return this.foundNotes()
+        else return this.allNotes()
+    })
+    emptyNotes = computed(() => this.notes().length == 0)
 
     getImage(imagePath: string) {
         return this.imageService.getImage(imagePath)
@@ -31,6 +40,18 @@ export class NotesListComponent {
 
     createNewNote() {
         this.router.navigate(['/', 'new-note'])
+    }
+
+    onSearchQueryChange(event: Event) {
+        const target = event.target as HTMLInputElement
+        const val = target.value
+        if(val.length > 0) {
+            this.noteService.searchNotes(val).subscribe()
+            this.searching.set(true)
+        } else {
+            this.searching.set(false)
+        }
+        
     }
 
 }

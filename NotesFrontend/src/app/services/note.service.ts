@@ -1,5 +1,5 @@
 import { inject, Injectable, OnDestroy } from "@angular/core";
-import { BehaviorSubject, catchError, finalize, Subject, takeUntil, tap, throwError } from "rxjs";
+import { BehaviorSubject, catchError, finalize, map, of, Subject, switchMap, takeUntil, tap, timer } from "rxjs";
 import { Category } from "./category.service";
 import { environment } from "../../environments/environment";
 import { HttpClient, HttpParams } from "@angular/common/http";
@@ -15,6 +15,7 @@ export class NoteService implements OnDestroy {
     private readonly loadingCreate$ = new BehaviorSubject(false)
     private readonly loadingRead$ = new BehaviorSubject(false)
     private readonly notes$ = new BehaviorSubject<Note[]>([])
+    private readonly foundNotes$ = new BehaviorSubject<Note[]>([])
     private readonly destroy$ = new Subject<void>()
 
     private readonly PER_NOTES = 5
@@ -22,6 +23,7 @@ export class NoteService implements OnDestroy {
     private canGetMoreNotes$ = new BehaviorSubject<boolean>(true)
 
     notes = this.notes$.asObservable()
+    foundNotes = this.foundNotes$.asObservable()
     loadingCreate = this.loadingCreate$.asObservable()
     canGetMoreNotes = this.canGetMoreNotes$.asObservable()
 
@@ -33,9 +35,36 @@ export class NoteService implements OnDestroy {
         this.loadingCreate$.complete()
         this.loadingRead$.complete()
         this.notes$.complete()
+        this.foundNotes$.complete()
         this.canGetMoreNotes$.complete()
         this.destroy$.next()
         this.destroy$.complete()
+    }
+
+    searchNotes(query: string) {
+        if (!this.canGetMoreNotes$.value) {
+            const currNotes = this.notes$.value
+            const filteredNotes = currNotes.filter(n =>
+                (n.title != null && n.title.includes(query)) ||
+                n.content.includes(query)
+            )
+            this.foundNotes$.next(filteredNotes)
+            return of([])
+        }
+
+        const params = new HttpParams()
+            .set("noNotes", this.PER_NOTES)
+            .set("search", query)
+
+        return this.http.get<Note[]>(this.API_URL, { params })
+            .pipe(
+                tap((data) => this.foundNotes$.next(data)),
+                catchError(err => {
+                    console.log("error getting notes", err)
+                    return []
+                }),
+                takeUntil(this.destroy$)
+            )
     }
 
     loadMoreNotes() {
@@ -71,15 +100,15 @@ export class NoteService implements OnDestroy {
 
         const formData = new FormData();
 
-        if(request.title) formData.append('title', request.title)
+        if (request.title) formData.append('title', request.title)
         formData.append('content', request.content)
-        if(request.categoryId) 
+        if (request.categoryId)
             formData.append('categoryId', request.categoryId)
-        if(request.categoryName) 
+        if (request.categoryName)
             formData.append('categoryName', request.categoryName)
-        if(request.categoryColor) 
+        if (request.categoryColor)
             formData.append('categoryColor', request.categoryColor)
-        if(request.image)
+        if (request.image)
             formData.append('image', request.image)
 
         return this.http.post<Note>(this.API_URL, formData)
