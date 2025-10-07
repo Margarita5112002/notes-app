@@ -7,6 +7,6 @@ public interface INoteService
 {
     public Task<Note> CreateNote(CreateNoteRequest request, User user, Category? category, string? imagePath = null);
 
-    public List<Note> GetAllNotes(string? lastNoteId, int noNotes, User user);
+    public List<Note> GetAllNotes(string? search, string? lastNoteId, int noNotes, User user);
 
 }

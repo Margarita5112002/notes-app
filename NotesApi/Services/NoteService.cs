@@ -28,7 +28,7 @@ public class NoteService(
         return note;
     }
 
-    public List<Note> GetAllNotes(string? lastNoteId, int noNotes, User user)
+    public List<Note> GetAllNotes(string? search, string? lastNoteId, int noNotes, User user)
     {
         noNotes = Math.Clamp(noNotes, 1, 30);
         Note? lastNode = null;
@@ -38,6 +38,12 @@ public class NoteService(
         if (lastNode != null)
         {
             query = query.Where(x => x.CreatedOn < lastNode.CreatedOn);
+        }
+        if (!string.IsNullOrEmpty(search))
+        {
+            query = query.Where(x =>
+                (x.Title != null && x.Title.Contains(search)) ||
+                x.Content.Contains(search));
         }
         return query
             .Where(x => x.UserId == user.Id)

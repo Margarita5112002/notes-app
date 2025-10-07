@@ -73,12 +73,12 @@ public class NotesController(
     }
 
     [HttpGet]
-    public IActionResult GetNotesPagination([FromQuery] string? lastNote, int noNotes)
+    public IActionResult GetNotesPagination([FromQuery] string? lastNote, int noNotes, string? search)
     {
         var user = currentUser.GetUser();
         if (user == null) return Unauthorized();
 
-        var notes = noteService.GetAllNotes(lastNote, noNotes, user);
+        var notes = noteService.GetAllNotes(search, lastNote, noNotes, user);
         return Ok(notes.Select(NoteToDTO));
     }
 
