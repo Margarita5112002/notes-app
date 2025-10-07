@@ -17,6 +17,8 @@ export class ImageService implements OnDestroy {
 
     ngOnDestroy(): void {
         this.imagesState.forEach((val, key) => {
+            const state = val.value
+            if(state.imageUrl) URL.revokeObjectURL(state.imageUrl)
             val.complete()
         })
         this.destroy$.next()
