@@ -55,7 +55,9 @@ public class NoteService(
 
     public Note? GetById(string id)
     {
-        return context.Notes.FirstOrDefault(x => x.Id.ToString() == id);
+        return context.Notes
+            .Include(x => x.User)
+            .FirstOrDefault(x => x.Id.ToString() == id);
     }
 
     public async Task DeleteNote(Note note)

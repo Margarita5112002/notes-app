@@ -69,7 +69,7 @@ public class NotesController(
 
         var note = await noteService.CreateNote(request, user, category, imagePath);
 
-        return Ok(NoteToDTO(note));
+        return CreatedAtAction(nameof(GetNoteById), new { id = note.Id }, NoteToDTO(note));
     }
 
     [HttpDelete("{id}")]
@@ -110,6 +110,27 @@ public class NotesController(
         return Ok(notes.Select(NoteToDTO));
     }
 
+    [HttpGet("{id}")]
+    public IActionResult GetNoteById(string id)
+    {
+        var user = currentUser.GetUser();
+        if (user == null) return Unauthorized();
+
+        var note = noteService.GetById(id);
+        if (note == null) return NotFound();
+        if (note.UserId != user.Id && note.IsPrivate) return Unauthorized();
+        return Ok(NoteToDTO(note));
+    }
+
+    private static UserDTO? UserToDTO(User? user)
+    {
+        if (user == null) return null;
+        return new UserDTO
+        {
+            Username = user.Username ?? "",
+        };
+    }
+
     private static NoteDTO NoteToDTO(Note note)
     {
         return new NoteDTO
@@ -118,6 +139,7 @@ public class NotesController(
             Title = note.Title,
             Content = note.Content,
             Category = CategoryToDTO(note.Category),
+            User = UserToDTO(note.User),
             CreatedOn = note.CreatedOn,
             UpdatedOn = note.UpdatedOn,
             ImagePath = note.ImagePath,
