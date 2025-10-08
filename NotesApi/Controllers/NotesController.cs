@@ -143,6 +143,7 @@ public class NotesController(
             CreatedOn = note.CreatedOn,
             UpdatedOn = note.UpdatedOn,
             ImagePath = note.ImagePath,
+            IsPrivate = note.IsPrivate
         };
     }
 

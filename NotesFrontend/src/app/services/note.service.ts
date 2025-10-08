@@ -3,6 +3,7 @@ import { BehaviorSubject, catchError, finalize, map, of, Subject, switchMap, tak
 import { Category } from "./category.service";
 import { environment } from "../../environments/environment";
 import { HttpClient, HttpParams } from "@angular/common/http";
+import { AuthService } from "./auth.service";
 
 @Injectable({
     providedIn: 'root'
@@ -11,6 +12,7 @@ export class NoteService implements OnDestroy {
     public readonly IMAGE_URL = `${environment.apiUrl}/images/`
     private readonly API_URL = `${environment.apiUrl}/notes`
     private readonly http = inject(HttpClient)
+    private readonly auth = inject(AuthService)
 
     private readonly loadingCreate$ = new BehaviorSubject(false)
     private readonly loadingRead$ = new BehaviorSubject(false)
@@ -46,8 +48,15 @@ export class NoteService implements OnDestroy {
         const foundNotes = currNotes.filter(n => n.id == id)
         if (foundNotes.length > 0) return of(foundNotes[0])
         
+        const myUsername = this.auth.currentUsername
         return this.http.get<Note>(`${this.API_URL}/${id}`)
             .pipe(
+                map(note => {
+                    if(note.user?.username == myUsername) {
+                        return {...note, isOwner: true}
+                    }
+                    return note
+                }),
                 takeUntil(this.destroy$)
             )
     }
@@ -69,7 +78,8 @@ export class NoteService implements OnDestroy {
 
         return this.http.get<Note[]>(this.API_URL, { params })
             .pipe(
-                tap((data) => this.foundNotes$.next(data)),
+                tap((data) => 
+                    this.foundNotes$.next(data.map(n => ({...n, isOwner: true})))),
                 catchError(err => {
                     console.log("error getting notes", err)
                     return []
@@ -135,16 +145,16 @@ export class NoteService implements OnDestroy {
     }
 
     private handleNewNotes(newNotes: Note[]) {
-        newNotes.sort()
-        this.oldestNote = newNotes[newNotes.length - 1]
+        const sortedNewNotes = newNotes.sort().map(n => ({...n, isOwner: true}))
+        this.oldestNote = newNotes[sortedNewNotes.length - 1]
 
-        const newNotesVal = [...this.notes$.value, ...newNotes]
+        const newNotesVal = [...this.notes$.value, ...sortedNewNotes]
         this.notes$.next(newNotesVal)
     }
 
     private handleNewNote(note: Note) {
         const currNotes = [...this.notes$.value]
-        this.notes$.next([note, ...currNotes])
+        this.notes$.next([{...note, isOwner: true}, ...currNotes])
     }
 
     deleteNote(noteId: string) {
@@ -176,5 +186,10 @@ export interface Note {
     createdOn: string,
     updatedOn: string,
     category?: Category,
-    imagePath: string | null
+    imagePath: string | null,
+    isOwner?: boolean,
+    isPrivate: boolean,
+    user?: {
+        username: string
+    }
 }

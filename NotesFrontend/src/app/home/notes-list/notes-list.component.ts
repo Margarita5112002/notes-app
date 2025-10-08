@@ -36,7 +36,7 @@ export class NotesListComponent {
         if (title != null) return title
 
         const i = content.indexOf(".")
-        if (i < 150) return content.substring(0, i)
+        if (i < 150 && i > 0) return content.substring(0, i)
         const j = content.indexOf("\n")
         if (j < 150 && j > 0) return content.substring(0, j)
         return content.substring(0, 150)

@@ -21,6 +21,10 @@ export class AuthService implements OnDestroy {
 
     private destroy$ = new Subject<void>();
 
+    get currentUsername() {
+        return this.username
+    }
+
     get currentAccessToken() {
         return this.accessTokenSubject.value
     }

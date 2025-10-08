@@ -33,3 +33,29 @@
 .note-content p {
     word-break: break-all;
 }
+
+.options {
+    display: flex;
+    flex-flow: row nowrap;
+    gap: 16px;
+    margin-top: 32px;
+}
+
+.options__btn {
+    display: flex;
+    flex-flow: column nowrap;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 2rem;
+    background: none;
+    border: none;
+}
+
+.options__delete-icon {
+    color: var(--primary-red);
+}
+
+.options__edit-icon {
+    color: var(--primary-blue);
+}
