@@ -57,6 +57,7 @@ public class NoteService(
     {
         return context.Notes
             .Include(x => x.User)
+            .Include(n => n.Category)
             .FirstOrDefault(x => x.Id.ToString() == id);
     }
 
