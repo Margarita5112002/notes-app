@@ -12,29 +12,10 @@
     <div>No notes found</div>
     } @else { @for (note of notes(); track $index) {
     <div class="note-card">
-      @if (note.category) {
-      <div
-        class="note-card__category"
-        [style.backgroundColor]="note.category.color + '20'"
-      >
-        <div
-          class="note-card__category-color"
-          [style.backgroundColor]="note.category.color"
-        ></div>
-        <span class="note-card__category-name">{{ note.category.name }}</span>
-      </div>
-      } @else {
-      <div class="note-card__category">
-        <span class="note-card__category-name">No category</span>
-      </div>
-      }
+      <app-category-chip [category]="note.category"/>
 
       <h1 class="note-card__title">
-        @if (note.title) {
-        {{ note.title }}
-        } @else {
-        {{ note.content.substring(0, 30) }}
-        }
+        {{formatTitle(note.title, note.content)}}
       </h1>
       <div *ngIf="note.imagePath" class="note-card__image">
         @if(getImage(note.imagePath) | async; as image){ @if (image) { @if
@@ -58,7 +39,10 @@
         </span>
       </div>
       <div class="note-card__btns">
-        <button class="note-card__delete" type="button" (click)="onDeleteNote(note.id)">
+        <button class="note-card__btn" type="button" (click)="onViewNote(note.id)">
+            <mat-icon class="note-card__view-icon">visibility</mat-icon>
+        </button>
+        <button class="note-card__btn" type="button" (click)="onDeleteNote(note.id)">
             <mat-icon class="note-card__delete-icon">delete</mat-icon>
         </button>
       </div>

@@ -1,5 +1,6 @@
 import { Routes } from '@angular/router';
 import { authGuard } from './guards/auth.guard';
+import { noteResolver } from './resolvers/note.resolver';
 
 export const routes: Routes = [
     {        
@@ -24,5 +25,18 @@ export const routes: Routes = [
         path: 'new-note',
         loadComponent: () => import('./note-form/note-form.component').then(c => c.NoteFormComponent),
         canActivate: [authGuard]
+    },
+    {
+        path: 'note/:id',
+        loadComponent: () => import('./note-view/note-view.component').then(c => c.NoteViewComponent),
+        canActivate: [authGuard],
+        resolve: {
+            note: noteResolver
+        }
+    },
+    {
+        path: '**',
+        loadComponent: () => import('./notfound/notfound.component').then(c => c.NotFoundComponent),
+        title: 'Not Found'
     }
 ];

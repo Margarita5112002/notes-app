@@ -41,6 +41,17 @@ export class NoteService implements OnDestroy {
         this.destroy$.complete()
     }
 
+    getNoteById(id: string) {
+        const currNotes = this.notes$.value
+        const foundNotes = currNotes.filter(n => n.id == id)
+        if (foundNotes.length > 0) return of(foundNotes[0])
+        
+        return this.http.get<Note>(`${this.API_URL}/${id}`)
+            .pipe(
+                takeUntil(this.destroy$)
+            )
+    }
+
     searchNotes(query: string) {
         if (!this.canGetMoreNotes$.value) {
             const currNotes = this.notes$.value

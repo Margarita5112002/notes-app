@@ -1,0 +1,16 @@
+@if (category() != undefined) {
+<div
+  class="chip"
+  [style.backgroundColor]="category()?.color + '20'"
+>
+  <div
+    class="chip-color"
+    [style.backgroundColor]="category()?.color"
+  ></div>
+  <span class="chip-name">{{ category()?.name }}</span>
+</div>
+} @else {
+<div class="chip">
+  <span class="chip-name">No category</span>
+</div>
+}

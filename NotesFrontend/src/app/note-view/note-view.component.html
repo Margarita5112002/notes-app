@@ -1,0 +1,31 @@
+<div class="container">
+  <h1 class="title">
+    {{ title() }}
+  </h1>
+  <div class="metainfo">
+    <app-category-chip class="metainfo__category" [category]="note().category" />
+    <span><strong>Created On:</strong> {{ note().createdOn | date : "d MMM y" }} </span>
+    <span><strong>Edited On:</strong> {{ note().updatedOn | date : "d MMM y" }} </span>
+  </div>
+
+  @if (note().imagePath != null) {
+  <div class="image">
+    @if (getImage(note().imagePath!) | async; as img) {
+        @if (img == null || img.loading) {
+            <div class="image__loading">loading...</div>
+        } @else if (img.error) {
+            <div class="image__error">error loading image :c</div>
+        } @else {
+            <img width="200" height="200" [src]="img.imageUrl" />
+        }
+    }
+  </div>
+  }
+  <div class="note-content">
+    @for (paragraph of content(); track $index) { @if (paragraph.length > 0) {
+    <p>{{ paragraph }}</p>
+    } @else {
+    <br />
+    } }
+  </div>
+</div>

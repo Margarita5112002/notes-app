@@ -52,6 +52,7 @@
 .note-card__title {
   font-size: 1.2rem;
   color: var(--primary-black);
+  word-break: break-all;
 }
 
 .note-card__image {
@@ -88,6 +89,7 @@
 
 .note-card__content {
   flex: 1 1 auto;
+  word-break: break-all;
 }
 
 .note-card__dates {
@@ -97,10 +99,16 @@
 
 .note-card__btns {
     margin-top: 20px;
+    margin-right: 20px;
     align-self: flex-end;
+    display: flex;
+    flex-flow: row nowrap;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
 }
 
-.note-card__delete {
+.note-card__btn {
     display: flex;
     flex-flow: column nowrap;
     align-items: center;
@@ -113,6 +121,16 @@
 
 .note-card__delete-icon {
     color: var(--primary-red);
+}
+
+.note-card__view-icon {
+    color: var(--primary-blue);
+}
+
+.note-card__view {
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
 .create-note-btn {
