@@ -28,6 +28,21 @@ public class NoteService(
         return note;
     }
 
+    public async Task<Note> UpdateNote(EditNoteRequest request, Note note, Category? category, string? imagePath = null)
+    {
+        var now = DateTime.UtcNow;
+
+        note.Title = request.Title;
+        note.Content = request.Content;
+        note.CategoryId = category?.Id;
+        note.UpdatedOn = now;
+        note.ImagePath = imagePath;
+        note.IsPrivate = request.IsPrivate;
+        
+        await context.SaveChangesAsync();
+        return note;
+    }
+
     public List<Note> GetAllNotes(string? search, string? lastNoteId, int noNotes, User user)
     {
         noNotes = Math.Clamp(noNotes, 1, 30);

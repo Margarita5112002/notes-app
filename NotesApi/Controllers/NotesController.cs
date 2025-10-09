@@ -35,8 +35,7 @@ public class NotesController(
         {
             category = categoryService.GetById(request.CategoryId);
             if (category == null) return BadRequest("Couldn't find category");
-            if (category.UserId != user.Id)
-                return BadRequest();
+            if (category.UserId != user.Id) return BadRequest();
         }
         else if (!string.IsNullOrEmpty(request.CategoryName))
         {
@@ -70,6 +69,73 @@ public class NotesController(
         var note = await noteService.CreateNote(request, user, category, imagePath);
 
         return CreatedAtAction(nameof(GetNoteById), new { id = note.Id }, NoteToDTO(note));
+    }
+
+    [HttpPut("{id}")]
+    public async Task<IActionResult> UpdateNote(string id, [FromBody] EditNoteRequest request, CancellationToken cancellationToken)
+    {
+        var user = currentUser.GetUser();
+        if (user == null) return Unauthorized();
+
+        var note = noteService.GetById(id);
+        if (note == null) return NotFound();
+        if (note.UserId != user.Id) return Unauthorized();
+
+        Category? category = null;
+        if (!string.IsNullOrEmpty(request.CategoryId))
+        {
+            category = categoryService.GetById(request.CategoryId);
+            if (category == null) return BadRequest("Couldn't find category");
+            if (category.UserId != user.Id) return BadRequest();
+        }
+        else if (!string.IsNullOrEmpty(request.CategoryName))
+        {
+            category = await categoryService.CreateCategoryAsync(
+                request.CategoryName,
+                request.CategoryColor,
+                user.Id
+            );
+        }
+
+        string? imagePath = request.DeleteImage ? null : note.ImagePath;
+        if (note.ImagePath != null &&
+            (request.ChangeImage != null || request.DeleteImage))
+        {
+            try
+            {
+                imageService.DeleteFile(note.ImagePath);
+            }
+            catch
+            {
+                return Problem(
+                    detail: "Error deleting image",
+                    instance: HttpContext.Request.Path,
+                    statusCode: StatusCodes.Status500InternalServerError
+                );
+            }
+        }
+
+        if (request.ChangeImage != null)
+        {
+            var errors = imageService.ValidateImage(request.ChangeImage);
+            if (errors.Count > 0)
+            {
+                return Problem(
+                    title: "Error uploading image",
+                    detail: "Error validating image",
+                    instance: HttpContext.Request.Path,
+                    statusCode: StatusCodes.Status400BadRequest,
+                    extensions: new Dictionary<string, object?>
+                    {
+                        { "Image", errors }
+                    }
+                );
+            }
+            imagePath = await imageService.UploadImage(request.ChangeImage, cancellationToken);
+        }
+
+        await noteService.UpdateNote(request, note, category, imagePath);
+        return NoContent();
     }
 
     [HttpDelete("{id}")]

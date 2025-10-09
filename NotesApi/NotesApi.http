@@ -1,6 +1,6 @@
 @NotesApi_HostAddress = https://localhost:7060
-@AccessToken = eyJhbGciOiJIUzUxMiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1lIjoiTWFnaTUxMSIsImh0dHA6Ly9zY2hlbWFzLnhtbHNvYXAub3JnL3dzLzIwMDUvMDUvaWRlbnRpdHkvY2xhaW1zL2VtYWlsYWRkcmVzcyI6InpAei5jb20iLCJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1laWRlbnRpZmllciI6IjY0MWEwNWVkLWFhNjctNDMxMS1kN2Y2LTA4ZGRmZTU5NWM1YiIsImp0aSI6IjQxZDAwYjNkLTI1MWUtNGY5ZC04YzEzLWZlOTkyNTVjMGYzNyIsImV4cCI6MTc1OTg4MzUxNSwiaXNzIjoiTm90ZXMgQVBJIiwiYXVkIjoiVXNlcnMifQ.Gt82QbTB2RhdsJ2JulwTPsaKUzHiXo_d3bv9TK7vxfb2LJhG2csjh6xj_0kb_xgclFuHhhuIjPmS1tOlrw3uPQ
-@RefreshToken = 8050d8b2-f224-453b-a140-35704f8aa0d0-6f3ab23a-bc1a-4405-8b58-c84bbd06c066
+@AccessToken = eyJhbGciOiJIUzUxMiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1lIjoiTWFnaTUxMSIsImh0dHA6Ly9zY2hlbWFzLnhtbHNvYXAub3JnL3dzLzIwMDUvMDUvaWRlbnRpdHkvY2xhaW1zL2VtYWlsYWRkcmVzcyI6InpAei5jb20iLCJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1laWRlbnRpZmllciI6IjY0MWEwNWVkLWFhNjctNDMxMS1kN2Y2LTA4ZGRmZTU5NWM1YiIsImp0aSI6IjE4N2ExZTQ3LTAwNTUtNDIwOC1iOThiLWY4Yjk0YzAzZjU5NiIsImV4cCI6MTc1OTk3NjI2MCwiaXNzIjoiTm90ZXMgQVBJIiwiYXVkIjoiVXNlcnMifQ.FoqXoSc7QC2FnnIcdj2LjPZOz-KCVafQqYjlZGMAvsjiVqB-FAXQaxfaJUVheEn0SERm2zeXuOzeO_ahtcg4QQ
+@RefreshToken = 23569384-8ec7-4e70-8048-e6b1b6b38457-441f1820-55ff-4cdc-b726-9d1da13e4e94
 
 POST {{NotesApi_HostAddress}}/api/auth/register
 Content-Type: application/json
@@ -46,7 +46,21 @@ Content-Type: application/json
 }
 
 ###
-GET {{NotesApi_HostAddress}}/api/notes?noNotes=5&lastnote=
+PUT {{NotesApi_HostAddress}}/api/notes/ebccbf63-28af-444f-02e8-08de0601577b
+Authorization: Bearer {{AccessToken}}
+Content-Type: application/json
+
+{
+    "title": "aaa",
+    "content": "no more mia miau",
+    "categoryName": "cute",
+    "categoryColor": "#ff00ff",
+    "deleteImage": true,
+    "isPrivate": false
+}
+
+###
+GET {{NotesApi_HostAddress}}/api/notes?noNotes=25&lastnote=
 Authorization: Bearer {{AccessToken}}
 
 ###
