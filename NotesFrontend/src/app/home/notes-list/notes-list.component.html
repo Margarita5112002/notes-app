@@ -8,14 +8,16 @@
     />
   </div>
   <div class="notes-list">
-    @if (emptyNotes()) {
+    @if (loadingNotes()) {
+    <div>loading...</div>
+    }@else if (emptyNotes()) {
     <div>No notes found</div>
     } @else { @for (note of notes(); track $index) {
     <div class="note-card">
-      <app-category-chip [category]="note.category"/>
+      <app-category-chip [category]="note.category" />
 
       <h1 class="note-card__title">
-        {{formatTitle(note.title, note.content)}}
+        {{ formatTitle(note.title, note.content) }}
       </h1>
       <div *ngIf="note.imagePath" class="note-card__image">
         @if(getImage(note.imagePath) | async; as image){ @if (image) { @if
@@ -39,14 +41,26 @@
         </span>
       </div>
       <div class="note-card__btns">
-        <button class="note-card__btn" type="button" (click)="onViewNote(note.id)">
-            <mat-icon class="note-card__view-icon">visibility</mat-icon>
+        <button
+          class="note-card__btn"
+          type="button"
+          (click)="onViewNote(note.id)"
+        >
+          <mat-icon class="note-card__view-icon">visibility</mat-icon>
         </button>
-        <button class="note-card__btn" type="button" (click)="onDeleteNote(note.id)">
-            <mat-icon class="note-card__delete-icon">delete</mat-icon>
+        <button
+          class="note-card__btn"
+          type="button"
+          (click)="onDeleteNote(note.id)"
+        >
+          <mat-icon class="note-card__delete-icon">delete</mat-icon>
         </button>
-        <button class="note-card__btn" type="button" (click)="onEditNote(note.id)">
-            <mat-icon class="note-card__edit-icon">edit</mat-icon>
+        <button
+          class="note-card__btn"
+          type="button"
+          (click)="onEditNote(note.id)"
+        >
+          <mat-icon class="note-card__edit-icon">edit</mat-icon>
         </button>
       </div>
     </div>

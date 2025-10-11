@@ -31,6 +31,9 @@ export class NotesListComponent {
         else return this.allNotes()
     })
     emptyNotes = computed(() => this.notes().length == 0)
+    loadingNotes = toSignal(this.noteService.loadingRead, {
+        initialValue: true
+    })
 
     formatTitle(title: string | null, content: string) {
         if (title != null) return title

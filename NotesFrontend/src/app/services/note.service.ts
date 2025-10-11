@@ -29,6 +29,7 @@ export class NoteService implements OnDestroy {
     foundNotes = this.foundNotes$.asObservable()
     loadingCreate = this.loadingCreate$.asObservable()
     loadingUpdate = this.loadingUpdate$.asObservable()
+    loadingRead = this.loadingRead$.asObservable()
     canGetMoreNotes = this.canGetMoreNotes$.asObservable()
 
     constructor() {
@@ -76,6 +77,9 @@ export class NoteService implements OnDestroy {
             this.foundNotes$.next(filteredNotes)
             return of([])
         }
+        if(this.loadingRead$.value) return of([])
+
+        this.loadingRead$.next(true)
 
         const params = new HttpParams()
             .set("noNotes", this.PER_NOTES)
@@ -89,6 +93,7 @@ export class NoteService implements OnDestroy {
                     console.log("error getting notes", err)
                     return []
                 }),
+                finalize(() => this.loadingRead$.next(false)),
                 takeUntil(this.destroy$)
             )
     }
