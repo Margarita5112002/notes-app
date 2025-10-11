@@ -20,7 +20,8 @@ public class NoteService(
             UserId = user.Id,
             CreatedOn = now,
             UpdatedOn = now,
-            ImagePath = imagePath
+            ImagePath = imagePath,
+            IsPrivate = request.IsPrivate,
         };
 
         context.Notes.Add(note);

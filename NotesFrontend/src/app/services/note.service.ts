@@ -126,8 +126,10 @@ export class NoteService implements OnDestroy {
 
         const formData = new FormData();
 
-        if (request.title) formData.append('title', request.title)
         formData.append('content', request.content)
+        formData.append('isPrivate', request.isPrivate ? 'true' : 'false')
+        
+        if (request.title) formData.append('title', request.title)
         if (request.categoryId)
             formData.append('categoryId', request.categoryId)
         if (request.categoryName)
@@ -219,6 +221,7 @@ export interface CreateNoteRequest {
     categoryId?: string,
     categoryName?: string,
     categoryColor?: string,
+    isPrivate: boolean,
     image?: File
 }
 

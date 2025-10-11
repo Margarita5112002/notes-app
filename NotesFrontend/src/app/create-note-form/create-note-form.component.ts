@@ -26,7 +26,8 @@ export class CreateNoteFormComponent {
             categoryId: note.categoryId,
             categoryName: note.categoryName,
             categoryColor: note.categoryColor,
-            image: note.changeImage
+            image: note.changeImage,
+            isPrivate: note.isPrivate
         }
         const createNewCategory = note.categoryName && note.categoryName.length > 0
         

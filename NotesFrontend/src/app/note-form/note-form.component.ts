@@ -105,6 +105,7 @@ export class NoteFormComponent implements OnDestroy{
         this.noteForm.reset()
         this.noteForm.controls
             .categoryColor.setValue(this.DEFAULT_COLOR)
+        this.noteForm.controls.isPrivate.setValue(true)
         this.imageFile = undefined
         this.imagePreview = null
     }
