@@ -13,6 +13,9 @@
     <span
       ><strong>Edited On:</strong> {{ note().updatedOn | date : "d MMM y" }}
     </span>
+    @if (note().user?.username) {
+    <span> <strong>Written by:</strong> {{ note().user?.username }} </span>
+    }
   </div>
 
   @if (note().imagePath != null) {
@@ -43,19 +46,11 @@
     >
       <mat-icon class="options__delete-icon">delete</mat-icon>
     </button>
-    <button
-      class="options__btn"
-      type="button"
-      (click)="onEditNote(note().id)"
-    >
+    <button class="options__btn" type="button" (click)="onEditNote(note().id)">
       <mat-icon class="options__edit-icon">edit</mat-icon>
     </button>
     <button type="button" (click)="onToggleNoteVisibility()">
-        @if (note().isPrivate) {
-            Make note public
-        } @else {
-            Make note private
-        }
+      @if (note().isPrivate) { Make note public } @else { Make note private }
     </button>
   </div>
   }
