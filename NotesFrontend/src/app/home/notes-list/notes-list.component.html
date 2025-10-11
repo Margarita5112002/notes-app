@@ -45,6 +45,9 @@
         <button class="note-card__btn" type="button" (click)="onDeleteNote(note.id)">
             <mat-icon class="note-card__delete-icon">delete</mat-icon>
         </button>
+        <button class="note-card__btn" type="button" (click)="onEditNote(note.id)">
+            <mat-icon class="note-card__edit-icon">edit</mat-icon>
+        </button>
       </div>
     </div>
     } } @if (canGetMoreNotes() && !searching()) {

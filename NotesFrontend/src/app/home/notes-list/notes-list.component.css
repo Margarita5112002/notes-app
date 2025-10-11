@@ -119,12 +119,16 @@
     border: none;
 }
 
+.note-card__edit-icon {
+    color: var(--primary-blue);
+}
+
 .note-card__delete-icon {
     color: var(--primary-red);
 }
 
 .note-card__view-icon {
-    color: var(--primary-blue);
+    color: var(--primary-gray);
 }
 
 .note-card__view {

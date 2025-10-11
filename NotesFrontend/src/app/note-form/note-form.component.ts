@@ -1,10 +1,12 @@
-import { Component, computed, inject } from '@angular/core';
+import { Component, computed, inject, input, OnDestroy, output } from '@angular/core';
 import { ComboBoxComponent } from "../combobox/combobox.component";
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { CategoryService } from '../services/category.service';
-import { toSignal } from '@angular/core/rxjs-interop';
-import { CreateNoteRequest, NoteService } from '../services/note.service';
+import { toObservable, toSignal } from '@angular/core/rxjs-interop';
+import { Note, NoteService } from '../services/note.service';
 import { Router } from '@angular/router';
+import { ImageService } from '../services/image.service';
+import { Subject, takeUntil } from 'rxjs';
 
 @Component({
     selector: 'app-note-form',
@@ -12,24 +14,29 @@ import { Router } from '@angular/router';
     templateUrl: './note-form.component.html',
     styleUrl: './note-form.component.css'
 })
-export class NoteFormComponent {
+export class NoteFormComponent implements OnDestroy{
     private router = inject(Router)
     private readonly DEFAULT_COLOR = "#ffffff"
     private categoryService = inject(CategoryService)
-    private noteService = inject(NoteService)
+    private imageService = inject(ImageService)
     private fb = inject(FormBuilder)
 
+    targetNote = input<Note>()
+    onSubmitEvent = output<NoteSubmitted>()
+    loading = input(false)
+    destroy$ = new Subject<void>()
+
     noteForm = this.fb.group({
-        'title': ['', [Validators.maxLength(150)]],
-        'content': ['', [Validators.required]],
-        'category': ['', [Validators.maxLength(30)]],
-        'categoryColor': ['#000']
+        'title': [this.targetNote()?.title ?? '', [Validators.maxLength(150)]],
+        'content': [this.targetNote()?.content ?? '', [Validators.required]],
+        'category': [this.targetNote()?.category?.name ?? '', [Validators.maxLength(30)]],
+        'categoryColor': [this.targetNote()?.category?.color ?? this.DEFAULT_COLOR],
+        'isPrivate': [true, []]
     })
 
     imageFile: File | undefined = undefined
     imagePreview: string | ArrayBuffer | null | undefined = null
-
-    loading = toSignal(this.noteService.loadingCreate)
+    deleteImage: boolean = false
 
     categories = toSignal(this.categoryService.categories, {
         initialValue: []
@@ -64,53 +71,82 @@ export class NoteFormComponent {
         return this.noteForm.controls.category
     }
 
+    constructor() {
+        toObservable(this.targetNote)
+        .pipe(takeUntil(this.destroy$))
+        .subscribe(note => {
+            if (!note) return null
+
+            if (note.imagePath && note.imagePath.length > 0) {
+                this.imageService.getImage(note.imagePath)?.subscribe({
+                    next: data => {
+                        if (!data.loading && !data.error) {
+                            this.imagePreview = data.imageUrl
+                        }
+                    }
+                })
+            }
+
+            this.noteForm.controls.title.setValue(note.title)
+            this.noteForm.controls.content.setValue(note.content)
+            this.noteForm.controls.category.setValue(note.category?.name ?? null)
+            this.noteForm.controls.categoryColor.setValue(note.category?.color ?? this.DEFAULT_COLOR)
+
+            return null
+        })
+    }
+
+    ngOnDestroy(): void {
+        this.destroy$.next()
+        this.destroy$.complete()
+    }
+
+    resetForm() {
+        this.noteForm.reset()
+        this.noteForm.controls
+            .categoryColor.setValue(this.DEFAULT_COLOR)
+        this.imageFile = undefined
+        this.imagePreview = null
+    }
+
     onSubmit() {
         if (this.noteForm.invalid) return
 
-        const newnote: CreateNoteRequest = {
+        const newnote: NoteSubmitted = {
             title: this.noteForm.value.title ?? null,
-            content: this.noteForm.value.content ?? ''
+            content: this.noteForm.value.content ?? '',
+            deleteImage: this.deleteImage,
+            isPrivate: this.noteForm.value.isPrivate ?? false
         }
         const categoryChose = this.selectedCategory()
         const nameCategory = this.categoryName()
-        let createNewCategory = false
-        if(categoryChose != null) {
+        if (categoryChose != null) {
             newnote.categoryId = categoryChose.id
-        } else if(nameCategory != null && nameCategory.length > 0) {
+        } else if (nameCategory != null && nameCategory.length > 0) {
             newnote.categoryName = nameCategory
             newnote.categoryColor = this.noteForm.value.categoryColor ?? this.DEFAULT_COLOR
-            createNewCategory = true
         }
-        if(this.imageFile) {
-            newnote.image = this.imageFile
+        
+        if (this.imageFile) {
+            newnote.changeImage = this.imageFile
         }
 
-        this.noteService.create(newnote)?.subscribe({
-            next: (note) => {
-                alert('note saved')
-                this.noteForm.reset()
-                this.noteForm.controls
-                    .categoryColor.setValue(this.DEFAULT_COLOR)
-                this.imageFile = undefined
-                this.imagePreview = null
-                if(createNewCategory && note.category != null) {
-                    this.categoryService.addCategory(note.category)
-                }
-            },
-            error: (error) => {
-                console.log('error creating note', error)
-            }
-        })
-
+        this.onSubmitEvent.emit(newnote)
     }
 
     onCancel() {
         this.router.navigate(['/'])
     }
 
+    onClearImage() {
+        this.deleteImage = true
+        this.imageFile = undefined
+        this.imagePreview = null
+    }
+
     onFileChange(event: Event) {
         const target = event.target as HTMLInputElement
-        if(target.files) {
+        if (target.files) {
             const selectedFiles = Array.from(target.files)
             if (selectedFiles.length > 0) {
                 this.handleFileUpload(selectedFiles[0])
@@ -132,7 +168,7 @@ export class NoteFormComponent {
     onDrop(event: DragEvent) {
         event.preventDefault()
         const files = event.dataTransfer?.files
-        if(files && files.length > 0) {
+        if (files && files.length > 0) {
             this.handleFileUpload(files[0])
         }
         this.isDragOver = false
@@ -147,4 +183,15 @@ export class NoteFormComponent {
         reader.readAsDataURL(file)
     }
 
+}
+
+export interface NoteSubmitted {
+    title: string | null,
+    content: string,
+    categoryId?: string,
+    categoryName?: string,
+    categoryColor?: string,
+    changeImage?: File,
+    deleteImage: boolean,
+    isPrivate: boolean
 }

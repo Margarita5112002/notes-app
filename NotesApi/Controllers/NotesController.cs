@@ -72,7 +72,7 @@ public class NotesController(
     }
 
     [HttpPut("{id}")]
-    public async Task<IActionResult> UpdateNote(string id, [FromBody] EditNoteRequest request, CancellationToken cancellationToken)
+    public async Task<IActionResult> UpdateNote(string id, [FromForm] EditNoteRequest request, CancellationToken cancellationToken)
     {
         var user = currentUser.GetUser();
         if (user == null) return Unauthorized();

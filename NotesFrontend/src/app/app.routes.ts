@@ -23,8 +23,16 @@ export const routes: Routes = [
     },
     {
         path: 'new-note',
-        loadComponent: () => import('./note-form/note-form.component').then(c => c.NoteFormComponent),
+        loadComponent: () => import('./create-note-form/create-note-form.component').then(c => c.CreateNoteFormComponent),
         canActivate: [authGuard]
+    },
+    {
+        path: 'edit-note/:id',
+        loadComponent: () => import('./edit-note-form/edit-note-form.component').then(c => c.EditNoteFormComponent),
+        canActivate: [authGuard],
+        resolve: {
+            note: noteResolver
+        }
     },
     {
         path: 'note/:id',

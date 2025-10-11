@@ -71,6 +71,10 @@ export class NotesListComponent {
             this.noteService.deleteNote(id).subscribe()
     }
 
+    onEditNote(id: string) {
+        this.router.navigate(['/', 'edit-note', id])
+    }
+
     onViewNote(id: string) {
         this.router.navigate(['/', 'note', id])
     }

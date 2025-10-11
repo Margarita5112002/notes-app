@@ -15,6 +15,7 @@ export class NoteService implements OnDestroy {
     private readonly auth = inject(AuthService)
 
     private readonly loadingCreate$ = new BehaviorSubject(false)
+    private readonly loadingUpdate$ = new BehaviorSubject(false)
     private readonly loadingRead$ = new BehaviorSubject(false)
     private readonly notes$ = new BehaviorSubject<Note[]>([])
     private readonly foundNotes$ = new BehaviorSubject<Note[]>([])
@@ -27,6 +28,7 @@ export class NoteService implements OnDestroy {
     notes = this.notes$.asObservable()
     foundNotes = this.foundNotes$.asObservable()
     loadingCreate = this.loadingCreate$.asObservable()
+    loadingUpdate = this.loadingUpdate$.asObservable()
     canGetMoreNotes = this.canGetMoreNotes$.asObservable()
 
     constructor() {
@@ -36,6 +38,7 @@ export class NoteService implements OnDestroy {
     ngOnDestroy(): void {
         this.loadingCreate$.complete()
         this.loadingRead$.complete()
+        this.loadingUpdate$.complete()
         this.notes$.complete()
         this.foundNotes$.complete()
         this.canGetMoreNotes$.complete()
@@ -43,19 +46,21 @@ export class NoteService implements OnDestroy {
         this.destroy$.complete()
     }
 
-    getNoteById(id: string) {
-        const currNotes = this.notes$.value
-        const foundNotes = currNotes.filter(n => n.id == id)
-        if (foundNotes.length > 0) return of(foundNotes[0])
-        
+    getNoteById(id: string, useCache = true) {
+        if (useCache) {
+            const currNotes = this.notes$.value
+            const foundNotes = currNotes.filter(n => n.id == id)
+            if (foundNotes.length > 0) return of(foundNotes[0])
+        }
+
         const myUsername = this.auth.currentUsername
         return this.http.get<Note>(`${this.API_URL}/${id}`)
             .pipe(
                 map(note => {
-                    if(note.user?.username == myUsername) {
-                        return {...note, isOwner: true}
+                    return {
+                        ...note,
+                        isOwner: note.user?.username == myUsername
                     }
-                    return note
                 }),
                 takeUntil(this.destroy$)
             )
@@ -78,8 +83,8 @@ export class NoteService implements OnDestroy {
 
         return this.http.get<Note[]>(this.API_URL, { params })
             .pipe(
-                tap((data) => 
-                    this.foundNotes$.next(data.map(n => ({...n, isOwner: true})))),
+                tap((data) =>
+                    this.foundNotes$.next(data.map(n => ({ ...n, isOwner: true })))),
                 catchError(err => {
                     console.log("error getting notes", err)
                     return []
@@ -144,8 +149,40 @@ export class NoteService implements OnDestroy {
             )
     }
 
+    update(request: EditNoteRequest) {
+        if (this.loadingUpdate$.value) return null
+
+        this.loadingUpdate$.next(true)
+
+        const formData = new FormData();
+
+        formData.append('content', request.content)
+        formData.append('isPrivate', request.isPrivate ? 'true' : 'false')
+        formData.append('deleteImage', request.deleteImage ? 'true' : 'false')
+
+        if (request.title) formData.append('title', request.title)
+        if (request.categoryId)
+            formData.append('categoryId', request.categoryId)
+        if (request.categoryName)
+            formData.append('categoryName', request.categoryName)
+        if (request.categoryColor)
+            formData.append('categoryColor', request.categoryColor)
+        if (request.changeImage)
+            formData.append('changeImage', request.changeImage)
+
+        return this.http.put(`${this.API_URL}/${request.id}`, formData)
+            .pipe(
+                switchMap(() => this.getNoteById(request.id, false)),
+                tap(n => this.handleUpdatedNote(n)),
+                finalize(() => {
+                    this.loadingUpdate$.next(false)
+                }),
+                takeUntil(this.destroy$)
+            )
+    }
+
     private handleNewNotes(newNotes: Note[]) {
-        const sortedNewNotes = newNotes.sort().map(n => ({...n, isOwner: true}))
+        const sortedNewNotes = newNotes.sort().map(n => ({ ...n, isOwner: true }))
         this.oldestNote = newNotes[sortedNewNotes.length - 1]
 
         const newNotesVal = [...this.notes$.value, ...sortedNewNotes]
@@ -154,7 +191,13 @@ export class NoteService implements OnDestroy {
 
     private handleNewNote(note: Note) {
         const currNotes = [...this.notes$.value]
-        this.notes$.next([{...note, isOwner: true}, ...currNotes])
+        this.notes$.next([{ ...note, isOwner: true }, ...currNotes])
+    }
+
+    private handleUpdatedNote(note: Note) {
+        const newNotes = [...this.notes$.value]
+            .map(n => n.id == note.id ? { ...note, isOwner: true } : n)
+        this.notes$.next(newNotes)
     }
 
     deleteNote(noteId: string) {
@@ -177,6 +220,18 @@ export interface CreateNoteRequest {
     categoryName?: string,
     categoryColor?: string,
     image?: File
+}
+
+export interface EditNoteRequest {
+    id: string,
+    title: string | null,
+    content: string,
+    categoryId?: string,
+    categoryName?: string,
+    categoryColor?: string,
+    changeImage?: File,
+    deleteImage: boolean,
+    isPrivate: boolean
 }
 
 export interface Note {
