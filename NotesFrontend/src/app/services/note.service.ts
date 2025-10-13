@@ -9,7 +9,6 @@ import { AuthService } from "./auth.service";
     providedIn: 'root'
 })
 export class NoteService implements OnDestroy {
-    public readonly IMAGE_URL = `${environment.apiUrl}/images/`
     private readonly API_URL = `${environment.apiUrl}/notes`
     private readonly http = inject(HttpClient)
     private readonly auth = inject(AuthService)

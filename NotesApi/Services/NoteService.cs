@@ -39,7 +39,7 @@ public class NoteService(
         note.UpdatedOn = now;
         note.ImagePath = imagePath;
         note.IsPrivate = request.IsPrivate;
-        
+
         await context.SaveChangesAsync();
         return note;
     }
@@ -66,6 +66,27 @@ public class NoteService(
             .OrderByDescending(x => x.CreatedOn)
             .Take(noNotes)
             .Include(n => n.Category)
+            .ToList();
+    }
+
+    public List<Note> GetNotesByCategory(string? categoryName, string? lastNoteId, int noNotes, User user)
+    {
+        noNotes = Math.Clamp(noNotes, 1, 30);
+        Note? lastNode = null;
+        if (lastNoteId != null) lastNode = GetById(lastNoteId);
+
+        var query = context.Notes.AsQueryable();
+        if (lastNode != null)
+        {
+            query = query.Where(x => x.CreatedOn < lastNode.CreatedOn);
+        }
+        return query
+            .Include(n => n.Category)
+            .Where(x => x.UserId == user.Id)
+            .Where(x => (categoryName == null) ? x.Category == null : 
+                x.Category != null && x.Category.Name == categoryName)
+            .OrderByDescending(x => x.CreatedOn)
+            .Take(noNotes)
             .ToList();
     }
 
