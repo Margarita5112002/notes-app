@@ -1,6 +1,6 @@
 @NotesApi_HostAddress = https://localhost:7060
-@AccessToken = eyJhbGciOiJIUzUxMiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1lIjoiTWFnaTUxMSIsImh0dHA6Ly9zY2hlbWFzLnhtbHNvYXAub3JnL3dzLzIwMDUvMDUvaWRlbnRpdHkvY2xhaW1zL2VtYWlsYWRkcmVzcyI6InpAei5jb20iLCJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1laWRlbnRpZmllciI6IjY0MWEwNWVkLWFhNjctNDMxMS1kN2Y2LTA4ZGRmZTU5NWM1YiIsImp0aSI6ImM3NWUwMGQ3LWNlZTAtNDMwZC1iNmQ3LTZiYjViZTk1MmJlZiIsImV4cCI6MTc2MDM4NzY2MSwiaXNzIjoiTm90ZXMgQVBJIiwiYXVkIjoiVXNlcnMifQ.rj93SDSrDixBB6Y9QuVVTiwWOUJ8iCqyAwbn6FGZfCWnR7vRbKKT8KzbGSUUWd2igSc6mO1B5B-Z_hVGc1rM6Q
-@RefreshToken = 440dc776-af0d-43aa-8e7b-43c96c8f395e-d607de84-31a6-4311-bd26-8c9b6fcd8724
+@AccessToken = eyJhbGciOiJIUzUxMiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1lIjoiTWFnaTUxMSIsImh0dHA6Ly9zY2hlbWFzLnhtbHNvYXAub3JnL3dzLzIwMDUvMDUvaWRlbnRpdHkvY2xhaW1zL2VtYWlsYWRkcmVzcyI6InpAei5jb20iLCJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1laWRlbnRpZmllciI6IjY0MWEwNWVkLWFhNjctNDMxMS1kN2Y2LTA4ZGRmZTU5NWM1YiIsImp0aSI6IjMzM2QyOGE1LWQ2NGUtNGIwMC1hNTJjLTJlZjg1NmZlZGQ1MiIsImV4cCI6MTc2MDUwNzkyOCwiaXNzIjoiTm90ZXMgQVBJIiwiYXVkIjoiVXNlcnMifQ.DGa948Ip9rbE_qCFlC_7t94TAMgV7vHeQX5T6K6Y2ZeLDq_YEzt-BYLsxDcDcXGNVTVcsqpkFNTwSuqG80z1RQ
+@RefreshToken = 81a24004-39e4-40cd-81a6-668fda38d331-cc4d55c3-c38d-4058-bd8d-eea28fae98d0
 
 POST {{NotesApi_HostAddress}}/api/auth/register
 Content-Type: application/json
@@ -36,14 +36,9 @@ Authorization: Bearer {{AccessToken}}
 ###
 POST {{NotesApi_HostAddress}}/api/notes
 Authorization: Bearer {{AccessToken}}
-Content-Type: application/json
+Content-Type: application/x-www-form-urlencoded
 
-{
-    "title": "aaa",
-    "content": "somethign somethign",
-    "categoryName": "cute",
-    "categoryColor": "#ff00ff"
-}
+title=new&content=nuevo
 
 ###
 PUT {{NotesApi_HostAddress}}/api/notes/ebccbf63-28af-444f-02e8-08de0601577b
@@ -60,7 +55,7 @@ Content-Type: application/json
 }
 
 ###
-GET {{NotesApi_HostAddress}}/api/notes?noNotes=25&category=cute&noCategory=false
+GET {{NotesApi_HostAddress}}/api/notes?noNotes=25&noCategory=true&search=nuevo&category=
 Authorization: Bearer {{AccessToken}}
 
 ###

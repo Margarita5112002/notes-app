@@ -169,22 +169,20 @@ public class NotesController(
     }
 
     [HttpGet]
-    public IActionResult GetNotesPagination([FromQuery] string? lastNote, int noNotes, string? search, string? category, bool noCategory)
+    public IActionResult GetNotes([FromQuery] string? lastNote, int noNotes, string? search, string? category, bool noCategory)
     {
         var user = currentUser.GetUser();
         if (user == null) return Unauthorized();
 
         List<Note> notes = [];
-        if(noCategory)
+        if (string.IsNullOrEmpty(search) && string.IsNullOrEmpty(category) && !noCategory)
         {
-            notes = noteService.GetNotesByCategory(null, lastNote, noNotes, user);
-        } else if (!string.IsNullOrEmpty(category))
-        {
-            notes = noteService.GetNotesByCategory(category, lastNote, noNotes, user);
+            notes = noteService.GetAllNotes(lastNote, noNotes, user);
         }
         else
         {
-            notes = noteService.GetAllNotes(search, lastNote, noNotes, user);
+            var categoryName = noCategory ? null : category == null ? "" : category;
+            notes = noteService.SearchNotes(categoryName, search, noNotes, user);
         }
 
         return Ok(notes.Select(NoteToDTO));

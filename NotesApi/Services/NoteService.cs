@@ -44,7 +44,7 @@ public class NoteService(
         return note;
     }
 
-    public List<Note> GetAllNotes(string? search, string? lastNoteId, int noNotes, User user)
+    public List<Note> GetAllNotes(string? lastNoteId, int noNotes, User user)
     {
         noNotes = Math.Clamp(noNotes, 1, 30);
         Note? lastNode = null;
@@ -55,12 +55,7 @@ public class NoteService(
         {
             query = query.Where(x => x.CreatedOn < lastNode.CreatedOn);
         }
-        if (!string.IsNullOrEmpty(search))
-        {
-            query = query.Where(x =>
-                (x.Title != null && x.Title.Contains(search)) ||
-                x.Content.Contains(search));
-        }
+        
         return query
             .Where(x => x.UserId == user.Id)
             .OrderByDescending(x => x.CreatedOn)
@@ -69,22 +64,31 @@ public class NoteService(
             .ToList();
     }
 
-    public List<Note> GetNotesByCategory(string? categoryName, string? lastNoteId, int noNotes, User user)
+    public List<Note> SearchNotes(string? categoryName, string? search, int noNotes, User user)
     {
-        noNotes = Math.Clamp(noNotes, 1, 30);
-        Note? lastNode = null;
-        if (lastNoteId != null) lastNode = GetById(lastNoteId);
+        noNotes = Math.Clamp(noNotes, 1, 50);
 
         var query = context.Notes.AsQueryable();
-        if (lastNode != null)
+
+        if (categoryName == null)
         {
-            query = query.Where(x => x.CreatedOn < lastNode.CreatedOn);
+            query = query.Where(n => n.Category == null);
         }
+        else if (categoryName.Length > 0)
+        {
+            query = query.Where(n => n.Category != null && n.Category.Name == categoryName);
+        }
+
+        if (!string.IsNullOrEmpty(search))
+        {
+            query = query.Where(x =>
+                (x.Title != null && x.Title.Contains(search)) ||
+                x.Content.Contains(search));
+        }
+
         return query
             .Include(n => n.Category)
             .Where(x => x.UserId == user.Id)
-            .Where(x => (categoryName == null) ? x.Category == null : 
-                x.Category != null && x.Category.Name == categoryName)
             .OrderByDescending(x => x.CreatedOn)
             .Take(noNotes)
             .ToList();
