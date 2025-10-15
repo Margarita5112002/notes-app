@@ -1,16 +1,17 @@
 import { Component, computed, inject, input, OnDestroy, output } from '@angular/core';
-import { ComboBoxComponent } from "../combobox/combobox.component";
+import { ComboBoxComponent } from "../shared/combobox/combobox.component";
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { CategoryService } from '../services/category.service';
 import { toObservable, toSignal } from '@angular/core/rxjs-interop';
-import { Note, NoteService } from '../services/note.service';
+import { Note } from '../services/note.service';
 import { Router } from '@angular/router';
 import { ImageService } from '../services/image.service';
 import { Subject, takeUntil } from 'rxjs';
+import { ToggleVisibilityComponent } from "../shared/toggle-visibility/toggle-visibility.component";
 
 @Component({
     selector: 'app-note-form',
-    imports: [ComboBoxComponent, ReactiveFormsModule],
+    imports: [ComboBoxComponent, ReactiveFormsModule, ToggleVisibilityComponent],
     templateUrl: './note-form.component.html',
     styleUrl: './note-form.component.css'
 })
@@ -111,6 +112,7 @@ export class NoteFormComponent implements OnDestroy{
     }
 
     onSubmit() {
+        console.log(this.noteForm.value)
         if (this.noteForm.invalid) return
 
         const newnote: NoteSubmitted = {

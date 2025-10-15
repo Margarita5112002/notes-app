@@ -75,34 +75,9 @@
         (click)="onClearImage()"
       />
     </div>
-    <div class="private-switch-group">
-      <label class="private-switch">
-        <input
-          class="private-switch__input"
-          formControlName="isPrivate"
-          type="checkbox"
-          name="isPrivate"
-          id="note-form__is-private"
-        />
-        <span class="private-switch__slider"></span>
-      </label>
-      <div class="private-switch__description">
-        <label for="note-form__is-private" class="private-switch__title">
-            @if (noteForm.value.isPrivate) {
-                Private
-            } @else {
-                Public
-            }
-        </label>
-        <label for="note-form__is-private" class="private-switch__detail">
-            @if (noteForm.value.isPrivate) {
-                Only you can see this note
-            } @else {
-                Anyone with the link can view this note
-            }
-        </label>
-      </div>
-    </div>
+    
+    <app-toggle-visibility formControlName="isPrivate" />
+
     <div class="note-form__buttons">
       <input
         [disabled]="noteForm.invalid || loading()"

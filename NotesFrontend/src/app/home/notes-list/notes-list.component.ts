@@ -6,10 +6,10 @@ import { Router } from "@angular/router";
 import { ImageService } from "../../services/image.service";
 import { MatIconModule } from '@angular/material/icon';
 import { CategoryChipComponent } from "../../shared/category-chip/category-chip.component";
-import { ComboBoxComponent } from "../../combobox/combobox.component";
+import { ComboBoxComponent } from "../../shared/combobox/combobox.component";
 import { CategoryService } from "../../services/category.service";
 import { FormControl, ReactiveFormsModule } from "@angular/forms";
-import { combineLatest, debounce, debounceTime, distinctUntilChanged, startWith, switchMap } from "rxjs";
+import { combineLatest, debounceTime, distinctUntilChanged, startWith, switchMap } from "rxjs";
 
 @Component({
     selector: 'app-notes-list',

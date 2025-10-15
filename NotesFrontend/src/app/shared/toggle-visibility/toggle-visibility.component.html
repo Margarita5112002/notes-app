@@ -1,0 +1,22 @@
+<div class="private-switch-group">
+  <label class="private-switch">
+    <input
+      [checked]="isPrivate()"
+      class="private-switch__input"
+      type="checkbox"
+      name="isPrivate"
+      id="note-form__is-private"
+      (change)="onToggle($event)"
+    />
+    <span class="private-switch__slider"></span>
+  </label>
+  <div class="private-switch__description">
+    <label for="note-form__is-private" class="private-switch__title">
+      @if (isPrivate()) { Private } @else { Public }
+    </label>
+    <label for="note-form__is-private" class="private-switch__detail">
+      @if (isPrivate()) { Only you can see this note } @else {
+      Anyone with the link can view this note }
+    </label>
+  </div>
+</div>

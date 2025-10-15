@@ -49,7 +49,7 @@ export class NoteViewComponent {
     }
 
     onEditNote(id: string) {
-
+        this.router.navigate(['/', 'edit-note', id])
     }
 
     onToggleNoteVisibility() {
