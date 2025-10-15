@@ -181,7 +181,7 @@ public class NotesController(
         }
         else
         {
-            var categoryName = noCategory ? null : category == null ? "" : category;
+            var categoryName = noCategory ? null : category ?? "";
             notes = noteService.SearchNotes(categoryName, search, noNotes, user);
         }
 

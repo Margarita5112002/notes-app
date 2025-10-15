@@ -66,23 +66,72 @@ export class NoteService implements OnDestroy {
             )
     }
 
-    searchNotes(query: string) {
-        if (!this.canGetMoreNotes$.value) {
-            const currNotes = this.notes$.value
-            const filteredNotes = currNotes.filter(n =>
-                (n.title != null && n.title.includes(query)) ||
-                n.content.includes(query)
+    searchNotesByCategory(categoryName: string | null, useCache = true) {
+        if (useCache && !this.canGetMoreNotes$.value) {
+            return of(this.notes$.value.filter(n => n.category?.name == categoryName))
+        }
+        if (this.loadingRead$.value) return of([])
+
+        this.loadingRead$.next(true)
+        let params = new HttpParams()
+            .set("noNotes", this.PER_NOTES)
+
+        if (categoryName == null || categoryName.length <= 0) {
+            params = params.append('noCategory', true)
+        } else {
+            params = params.append('category', categoryName)
+        }
+
+        return this.http.get<Note[]>(this.API_URL, { params })
+            .pipe(
+                tap((data) => {
+                    this.foundNotes$.next(data.map(n => ({ ...n, isOwner: true })))
+                    console.log(this.foundNotes$.value)
+                }),
+                catchError(err => {
+                    console.log("error getting notes", err)
+                    return []
+                }),
+                finalize(() => this.loadingRead$.next(false)),
+                takeUntil(this.destroy$)
             )
+    }
+
+    searchNotes(query: string | null, categoryName: string | null, noCategory: boolean, useCache = true) {
+        if ((query == null || query.length <= 0) &&
+            categoryName == null && !noCategory) return of([])
+
+        if (!this.canGetMoreNotes$.value && useCache) {
+            const currNotes = this.notes$.value
+            const filteredNotes = currNotes.filter(n => {
+                const searchMatch = query == null || query.length <= 0 ||
+                    ((n.title != null && n.title.includes(query)) ||
+                        n.content.includes(query))
+
+                const categoryMatch = categoryName == null || categoryName.length <= 0 ||
+                    (noCategory && n.category == null) ||
+                    (!noCategory && n.category != null && n.category.name == categoryName)
+                return searchMatch && categoryMatch
+            })
             this.foundNotes$.next(filteredNotes)
             return of([])
         }
-        if(this.loadingRead$.value) return of([])
+        if (this.loadingRead$.value) return of([])
 
         this.loadingRead$.next(true)
 
-        const params = new HttpParams()
-            .set("noNotes", this.PER_NOTES)
-            .set("search", query)
+        let params = new HttpParams()
+            .set("noNotes", 30)
+
+        if (noCategory) {
+            params = params.append("noCategory", true)
+        } else if (categoryName != null && categoryName.length > 0) {
+            params = params.append("category", categoryName)
+        }
+        
+        if (query != null && query.length > 0) {
+            params = params.append("search", query)
+        }
 
         return this.http.get<Note[]>(this.API_URL, { params })
             .pipe(
@@ -132,7 +181,7 @@ export class NoteService implements OnDestroy {
 
         formData.append('content', request.content)
         formData.append('isPrivate', request.isPrivate ? 'true' : 'false')
-        
+
         if (request.title) formData.append('title', request.title)
         if (request.categoryId)
             formData.append('categoryId', request.categoryId)

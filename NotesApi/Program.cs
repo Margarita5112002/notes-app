@@ -21,6 +21,12 @@ builder.Services
     .AddDbContext<ApplicationDbContext>(options =>
     {
         options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection"));
+        
+        if (builder.Environment.IsDevelopment())
+        {
+            options.AddInterceptors(new DatabaseRequestCounterInterceptor());
+        }
+        
     });
 
 builder.Services.AddScoped<IUserService, UserService>();
@@ -74,6 +80,16 @@ var app = builder.Build();
 if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();
+    app.MapGet("/api/db-stats", () => new
+    {
+        TotalDatabaseRequests = DatabaseRequestCounterInterceptor.RequestCount
+    });
+
+    app.MapGet("/api/db-stats/reset", () =>
+    {
+        DatabaseRequestCounterInterceptor.Reset();
+        return "Counter reset";
+    });
 }
 
 app.UseHttpsRedirection();

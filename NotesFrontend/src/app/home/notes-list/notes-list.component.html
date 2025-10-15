@@ -1,11 +1,14 @@
 <div class="container">
   <div class="search-notes">
     <input
+      [formControl]="searchControl"
       class="search-notes__input"
       type="text"
       placeholder="Search for a note..."
-      (change)="onSearchQueryChange($event)"
     />
+    <app-combo-box 
+        [formControl]="categoryControl"
+        [options]="categoriesNames()" />
   </div>
   <div class="notes-list">
     @if (loadingNotes()) {

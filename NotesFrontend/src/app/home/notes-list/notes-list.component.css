@@ -2,11 +2,15 @@
   padding: 20px;
 }
 
+.search-notes {
+    margin-bottom: 20px;
+}
+
 .search-notes__input {
     border-radius: 6px;
     padding: 6px;
     width: 100%;
-    margin-bottom: 20px;
+    margin-bottom: 10px;
     border: 2px var(--border-color) solid;
 }
 

@@ -75,3 +75,10 @@ Authorization: Bearer {{AccessToken}}
 ###
 GET {{NotesApi_HostAddress}}/api/images/1p44zijk.w3v.jpg
 Authorization: Bearer {{AccessToken}}
+
+###
+GET {{NotesApi_HostAddress}}/api/db-stats
+
+
+###
+GET {{NotesApi_HostAddress}}/api/db-stats/reset
