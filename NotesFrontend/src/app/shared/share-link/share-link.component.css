@@ -13,6 +13,11 @@
     transition: all 0.15s ease;
 }
 
+.share_btn span {
+  min-width: 0;
+  flex-shrink: 1;
+}
+
 .share_btn:hover {
     filter: brightness(1.2);
 }
@@ -20,4 +25,18 @@
 .share_btn:active {
   transform: scale(0.95);
   filter: brightness(0.9);
+}
+
+.short-span {
+    display: none;
+}
+
+@media (max-width: 400px) {
+    .span {
+        display: none;
+    }
+
+    .short-span {
+        display: inline;
+    }
 }

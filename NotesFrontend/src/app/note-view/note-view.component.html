@@ -39,20 +39,33 @@
   </div>
   @if (note().isOwner) {
   <div class="options">
-    <button
-      class="options__btn"
-      type="button"
-      (click)="onDeleteNote(note().id)"
-    >
-      <mat-icon class="options__delete-icon">delete</mat-icon>
-    </button>
-    <button class="options__btn" type="button" (click)="onEditNote(note().id)">
-      <mat-icon class="options__edit-icon">edit</mat-icon>
-    </button>
-    <app-toggle-visibility [(isPrivate)]="isPrivate" (isPrivateChange)="onToggleNoteVisibility($event)" />
-    @if (!isPrivate()) {
-        <app-share-note [link]="link()"/>
+    <hr />
+    <div class="options__row">
+      <button
+        class="options__btn"
+        type="button"
+        (click)="onDeleteNote(note().id)"
+      >
+        <mat-icon class="options__delete-icon">delete</mat-icon>
+      </button>
+      <button
+        class="options__btn"
+        type="button"
+        (click)="onEditNote(note().id)"
+      >
+        <mat-icon class="options__edit-icon">edit</mat-icon>
+      </button>
+      @if (!isPrivate()) {
+    <app-share-note [link]="link()" />
     }
-</div>
+    </div>
+    <div class="options__row">
+      <app-toggle-visibility
+        #toggleVisibility
+        [isPrivate]="isPrivate()"
+        (isPrivateChange)="onToggleNoteVisibility(toggleVisibility)"
+      />
+    </div>
+  </div>
   }
 </div>

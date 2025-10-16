@@ -1,4 +1,4 @@
-import { Component, forwardRef, model } from "@angular/core";
+import { Component, ElementRef, forwardRef, model, ViewChild } from "@angular/core";
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from "@angular/forms";
 
 @Component({
@@ -12,6 +12,7 @@ import { ControlValueAccessor, NG_VALUE_ACCESSOR } from "@angular/forms";
     }]
 })
 export class ToggleVisibilityComponent implements ControlValueAccessor {
+    @ViewChild('checkboxInput') checkboxInput!: ElementRef<HTMLInputElement>
     isPrivate = model(true)
     disabled = model(false)
 
@@ -20,6 +21,7 @@ export class ToggleVisibilityComponent implements ControlValueAccessor {
 
     // control value access
     writeValue(obj: boolean): void {
+        this.checkboxInput.nativeElement.checked = obj
         this.isPrivate.set(obj)
     }
 

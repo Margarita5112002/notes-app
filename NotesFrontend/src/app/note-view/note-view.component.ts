@@ -41,6 +41,7 @@ export class NoteViewComponent implements OnInit {
     isPrivate = signal(true)
 
     ngOnInit(): void {
+        console.log(this.note())
         this.isPrivate.set(this.note().isPrivate)
     }
 
@@ -62,23 +63,28 @@ export class NoteViewComponent implements OnInit {
         this.router.navigate(['/', 'edit-note', id])
     }
 
-    onToggleNoteVisibility(isPrivate: boolean) {
-        if (!isPrivate) {
+    onToggleNoteVisibility(toggle: ToggleVisibilityComponent) {
+        const newIsPrivate = toggle.isPrivate()
+        if (newIsPrivate == this.isPrivate()) return;
+        if (!newIsPrivate) {
             if (confirm("are you sure you want to make this note public?")) {
-                return this.toggleVisibility(true)
+                return this.toggleVisibility(false)
             }
+            toggle.writeValue(true)
+            return;
         }
-        this.toggleVisibility(false)
+        this.toggleVisibility(true)
     }
 
     private toggleVisibility(isPrivate: boolean) {
         this.noteService.update({
             ...this.note(),
             deleteImage: false,
-            isPrivate
+            isPrivate: isPrivate
         })?.subscribe({
             next: () => {
-                //console.log("note visibility change to", isPrivate)
+                console.log("note visibility change to", isPrivate)
+                this.isPrivate.set(isPrivate)
             }
         })
     }

@@ -13,12 +13,5 @@ export class ShareLinkComponent {
 
     onClick() {
         navigator.clipboard.writeText(this.link())
-        /*navigator.permissions.query({
-            name: "clipboard-write"
-        }).then((result) => {
-            if(result.state == "granted" || result.state == "prompt") {
-                navigator.clipboard.writeText(this.link())
-            }
-        })*/
     }
 }

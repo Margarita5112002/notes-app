@@ -36,10 +36,15 @@
 
 .options {
     display: flex;
-    flex-flow: row nowrap;
-    gap: 16px;
     margin-top: 32px;
-    justify-content: center;
+    flex-flow: column wrap;
+}
+
+.options__row {
+    display: flex;
+    flex-flow: row nowrap;
+    gap: 32px;
+    margin-top: 32px;
     align-items: center;
 }
 
