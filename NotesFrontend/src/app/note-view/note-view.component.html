@@ -49,9 +49,10 @@
     <button class="options__btn" type="button" (click)="onEditNote(note().id)">
       <mat-icon class="options__edit-icon">edit</mat-icon>
     </button>
-    <button type="button" (click)="onToggleNoteVisibility()">
-      @if (note().isPrivate) { Make note public } @else { Make note private }
-    </button>
-  </div>
+    <app-toggle-visibility [(isPrivate)]="isPrivate" (isPrivateChange)="onToggleNoteVisibility($event)" />
+    @if (!isPrivate()) {
+        <app-share-note [link]="link()"/>
+    }
+</div>
   }
 </div>

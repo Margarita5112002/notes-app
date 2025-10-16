@@ -112,7 +112,6 @@ export class NoteFormComponent implements OnDestroy{
     }
 
     onSubmit() {
-        console.log(this.noteForm.value)
         if (this.noteForm.invalid) return
 
         const newnote: NoteSubmitted = {
