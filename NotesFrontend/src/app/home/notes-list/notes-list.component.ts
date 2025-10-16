@@ -97,10 +97,6 @@ export class NotesListComponent {
         this.noteService.loadMoreNotes().subscribe()
     }
 
-    createNewNote() {
-        this.router.navigate(['/', 'new-note'])
-    }
-
     onSearchParamsChange(params: [string | null, string | null]) {
         const [category, search] = params
         console.log(category, search, "search")
@@ -109,24 +105,6 @@ export class NotesListComponent {
             .searchNotes(search, category, noCategory)
             .subscribe()
     }
-
-    /*onSearchQueryChange(event: Event) {
-        const target = event.target as HTMLInputElement
-        const val = target.value
-        if (val.length > 0) {
-            this.noteService.searchNotes(val).subscribe()
-        }
-    }
-
-    onChangeCategory(event: Event) {
-        const target = event.target as HTMLInputElement
-        const category = target.value == this.NO_CATEGORY ? null : target.value
-        if (category != null && category.length == 0) return;
-        this.noteService
-            .searchNotesByCategory(category)
-            .subscribe()
-        console.log("category changes", event)
-    }*/
 
     onDeleteNote(id: string) {
         if (confirm("are you really want to delete this note?"))

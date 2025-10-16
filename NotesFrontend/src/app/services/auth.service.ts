@@ -150,6 +150,12 @@ export class AuthService implements OnDestroy {
             .pipe(takeUntil(this.destroy$))
     }
 
+    logout() {
+        this.accessTokenSubject.next('')
+        this.refreshTokenSubject.next('')
+        this.deleteInfo()
+    }
+
 }
 
 interface RegisterRequest {
