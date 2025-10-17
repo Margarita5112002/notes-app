@@ -92,7 +92,7 @@ export class NoteFormComponent implements OnDestroy{
             this.noteForm.controls.content.setValue(note.content)
             this.noteForm.controls.category.setValue(note.category?.name ?? null)
             this.noteForm.controls.categoryColor.setValue(note.category?.color ?? this.DEFAULT_COLOR)
-
+            this.noteForm.controls.isPrivate.setValue(note.isPrivate)
             return null
         })
     }

@@ -21,7 +21,8 @@ export class ToggleVisibilityComponent implements ControlValueAccessor {
 
     // control value access
     writeValue(obj: boolean): void {
-        this.checkboxInput.nativeElement.checked = obj
+        if(this.checkboxInput && this.checkboxInput.nativeElement)
+            this.checkboxInput.nativeElement.checked = obj
         this.isPrivate.set(obj)
     }
 
