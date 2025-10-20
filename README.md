@@ -30,16 +30,19 @@ A powerful and intuitive notes application that helps you capture, organize, and
 ### Installation
 ```bash
 # Clone the repository
-git clone https://github.com/yourusername/notes-app.git
+git clone https://github.com/Margarita5112002/notes-app.git
 
-# Navigate to project directory
-cd notes-app
+# Navigate to frontend directory
+cd ./NotesFrontend
 
 # Install dependencies
 npm install
 
+# Build Frontend
+cd ../NotesApi
+
 # Start the application
-npm start
+dotnet run --launch-profile https
 ```
 
 ### Creating Your First Note
